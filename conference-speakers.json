@@ -3,12 +3,15 @@
     "id": "ajay-prakash",
     "name": "Dr. Ajay Prakash",
     "role": "Invited Speaker",
-    "designation": "",
-    "affiliation": "PGIMER Chandigarh",
-    "image": null,
-    "profile_url": null,
-    "profile_status": "organizer_confirmed",
-    "details_source": "Speaker name and affiliation supplied by the organizer."
+    "designation": "Associate Professor, Department of Pharmacology",
+    "affiliation": "PGIMER, Chandigarh",
+    "image": "/assets/speakers/ajay-prakash-pgimer.jpg",
+    "profile_url": "https://www.researchgate.net/profile/Ajay-Prakash-4",
+    "image_source": "https://i1.rgstatic.net/ii/profile.image/898966375890944-1591341694043_Q512/Ajay-Prakash-4.jpg",
+    "profile_status": "verified",
+    "verified_on": "2026-12-03",
+    "details_source": "His ORCID employment record (https://orcid.org/0000-0002-3487-8482) and ResearchGate profile list Associate Professor, Department of Pharmacology at PGIMER Chandigarh. His 2025 article (https://doi.org/10.4103/ijp.ijp_824_25) corroborates the department and affiliation.",
+    "image_source_note": "Portrait from the matching ResearchGate profile."
   },
   {
     "id": "anil-gaikwad",
