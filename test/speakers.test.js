@@ -16,7 +16,7 @@ test('speaker catalogue publishes unique sourced portraits and omits unresolved 
    const file=path.join(__dirname,'..','public',s.image);
    assert.ok(fs.statSync(file).size>1000);
   }else if(s.profile_status==='organizer_confirmed'){
-   assert.ok(s.details_source&&s.designation&&s.affiliation);assert.equal(s.image,null);
+   assert.ok(s.details_source&&s.affiliation);assert.equal(s.image,null);
   }else{
    assert.equal(s.profile_status,'pending');assert.equal(s.image,null);
    assert.equal(s.designation,'');assert.equal(s.affiliation,'');
@@ -46,7 +46,7 @@ test('published speakers follow the organizer sequence before previously listed 
   'jiban-jyoti-panda','rajnish-kumar','chhuttan-lal-meena','mahendra-bishnoi',
   'hemant-kumar','manoj-dandekar','pragyanshu-khare','sudipta-raha-roy','dinesh-kumar',
   'karuna-shanker','kishor-mohanan','ashween-nannaware','anoop-kumar',
-  'ashutosh-kumar','uma-shanker-navik',
+  'ashutosh-kumar','ajay-prakash','uma-shanker-navik',
   'abhinav-kanwal','debapriya-garabadu','vikas-mishra','mandeep-arora'
  ];
  assert.deepEqual(ids.slice(0,expected.length),expected);

@@ -1,5 +1,16 @@
 [
   {
+    "id": "ajay-prakash",
+    "name": "Dr. Ajay Prakash",
+    "role": "Invited Speaker",
+    "designation": "",
+    "affiliation": "PGIMER Chandigarh",
+    "image": null,
+    "profile_url": null,
+    "profile_status": "organizer_confirmed",
+    "details_source": "Speaker name and affiliation supplied by the organizer."
+  },
+  {
     "id": "anil-gaikwad",
     "name": "Dr. Anil Nilkanth Gaikwad",
     "role": "Invited Speaker",
