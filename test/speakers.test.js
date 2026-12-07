@@ -42,12 +42,12 @@ test('published speakers follow the organizer sequence before previously listed 
  const expected=[
   'babul-bezbaruah','anil-gulati','yk-gupta','shyam-sharma','anil-gaikwad',
   'chandishwar-nath','gautam-palit','rakesh-dixit','jayantee-kalita','vgm-naidu',
-  'dhiraj-kabra','yogesh-kulkarni','rajeev-taliyan','rahul-verma','syed-ziaur-rahman',
+  'dhiraj-kabra','yogesh-kulkarni','rajeev-taliyan','rahul-verma','syed-ziaur-rahman','puneet-kumar-bansal',
   'jiban-jyoti-panda','rajnish-kumar','chhuttan-lal-meena','mahendra-bishnoi',
   'hemant-kumar','manoj-dandekar','pragyanshu-khare','sudipta-raha-roy','dinesh-kumar',
   'karuna-shanker','kishor-mohanan','ashween-nannaware','anoop-kumar',
   'ashutosh-kumar','ajay-prakash','uma-shanker-navik',
-  'abhinav-kanwal','debapriya-garabadu','vikas-mishra','mandeep-arora','prachi-srivastava','puneet-kumar-bansal'
+  'abhinav-kanwal','debapriya-garabadu','vikas-mishra','mandeep-arora','prachi-srivastava'
  ];
  assert.deepEqual(ids.slice(0,expected.length),expected);
  assert.deepEqual(ids.slice(expected.length),[
