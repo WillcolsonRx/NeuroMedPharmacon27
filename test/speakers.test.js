@@ -47,7 +47,7 @@ test('published speakers follow the organizer sequence before previously listed 
   'hemant-kumar','manoj-dandekar','pragyanshu-khare','sudipta-raha-roy','dinesh-kumar',
   'karuna-shanker','kishor-mohanan','ashween-nannaware','anoop-kumar',
   'ashutosh-kumar','ajay-prakash','uma-shanker-navik',
-  'abhinav-kanwal','debapriya-garabadu','vikas-mishra','mandeep-arora','prachi-srivastava'
+  'abhinav-kanwal','debapriya-garabadu','vikas-mishra','mandeep-arora','prachi-srivastava','puneet-kumar-bansal'
  ];
  assert.deepEqual(ids.slice(0,expected.length),expected);
  assert.deepEqual(ids.slice(expected.length),[

@@ -1,5 +1,18 @@
 [
   {
+    "id": "puneet-kumar-bansal",
+    "name": "Dr. Puneet Kumar Bansal",
+    "role": "Invited Speaker",
+    "designation": "Associate Professor, Department of Pharmacology",
+    "affiliation": "Central University of Punjab, Bathinda",
+    "image": "/assets/speakers/puneet-kumar-bansal.jpg",
+    "profile_url": "https://www.researchgate.net/profile/Puneet-Kumar-6",
+    "image_source": "https://i1.rgstatic.net/ii/profile.image/875200753176577-1585675528345_Q512/Puneet-Kumar-6.jpg",
+    "profile_status": "verified",
+    "verified_on": "2026-12-07",
+    "details_source": "Organizer confirmed the full name and university. Publisher metadata for https://doi.org/10.1089/aivt.2023.0006 lists the full name and department. The matching ResearchGate profile uses Puneet Kumar and supplies the designation and portrait."
+  },
+  {
     "id": "prachi-srivastava",
     "name": "Dr. Prachi Srivastava",
     "role": "Invited Speaker",
