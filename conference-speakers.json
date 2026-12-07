@@ -1,5 +1,17 @@
 [
   {
+    "id": "prachi-srivastava",
+    "name": "Dr. Prachi Srivastava",
+    "role": "Invited Speaker",
+    "designation": "Associate Professor, Amity Institute of Biotechnology",
+    "affiliation": "Amity University Uttar Pradesh, Lucknow Campus",
+    "image": "/assets/speakers/prachi-srivastava-amity.jpg",
+    "profile_url": "https://www.amity.edu/lucknow/aib/faculty_details.aspx?mpgid=350&pgidtrail=350&facultyid=2038",
+    "image_source": "https://www.amity.edu/lucknow/aib/imagehandler.ashx?file=backoffice_uploaddirectory/Uploads/Faculty/2038Dr.Prachi.jpg",
+    "profile_status": "verified",
+    "verified_on": "2026-12-07"
+  },
+  {
     "id": "ajay-prakash",
     "name": "Dr. Ajay Prakash",
     "role": "Invited Speaker",
