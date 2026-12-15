@@ -619,6 +619,31 @@ button, input, select, textarea {
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
 }
 
+.delegate-opportunities {
+  max-width: 760px;
+  margin: 1.5rem auto 1.15rem;
+  padding: 1rem;
+  background: rgba(8,28,49,.85);
+  border: 1px solid rgba(203,162,52,.55);
+  border-radius: 12px;
+  scroll-margin-top: 8rem;
+}
+.delegate-opportunities h2 {
+  font: 600 1rem/1.45 var(--font-body);
+  color: #fff;
+  margin: 0 0 .85rem;
+}
+.delegate-opportunities ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,19rem),1fr));
+  gap: .85rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.delegate-opportunities li { font-size: .9rem; color: #d9e6f3; }
+.delegate-opportunities strong { display: block; color: #ffda78; font-size: 1.15rem; }
+
 .hero-cta-cluster {
   display: flex;
   align-items: center;
@@ -1209,25 +1234,6 @@ button, input, select, textarea {
 }
 
 .registration-info-column { min-width:0; display:grid; grid-template-columns:minmax(0,1fr); gap:1.5rem; }
-.delegate-opportunities {
-  background:linear-gradient(115deg,#f0f9ff,#f0fdfa);
-  border:1px solid #bae6fd;
-  border-radius:12px;
-  padding:clamp(1.25rem,3vw,2rem);
-  color:#123651;
-}
-.delegate-opportunities h3 { font:700 1.3rem/1.3 var(--font-serif); margin:0 0 .35rem; }
-.delegate-opportunities p { font-size:.9rem; margin:0 0 1rem; }
-.delegate-opportunities ul {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));
-  gap:1rem;
-  list-style:none;
-  padding:0;
-  margin:0;
-}
-.delegate-opportunities li { border-top:1px solid #b9dce5; padding-top:.75rem; font-size:.9rem; }
-.delegate-opportunities strong { display:block; color:#075985; font-size:1.5rem; line-height:1.4; }
 .sbi-payment-guide { min-width:0; background:#fff; padding:clamp(1.25rem,3vw,2.25rem); border:1px solid #bae6fd; border-radius:12px; box-shadow:0 8px 24px rgba(7,89,133,.05); }
 .sbi-guide-pdf-link { display:inline-flex; max-width:100%; align-items:center; gap:.5rem; padding:.85rem 1rem; border-radius:6px; background:#075985; color:#fff; font-size:.85rem; font-weight:600; text-decoration:none; }
 .sbi-guide-pdf-link:hover { background:#064b69; color:#fff; }
@@ -2757,17 +2763,13 @@ p:not(:where(.hero-content *, .section-header-centered *, .ips-emblem-box *,
       </a>
     </div>
 
-    <section id="conferenceCountdown" class="conference-countdown" aria-label="Conference countdown">
-      <p id="countdownStatus" class="conference-countdown-title" aria-live="polite">Until the conference begins</p>
-      <div class="countdown-units" role="timer" aria-live="off" aria-label="Time remaining to the conference opening">
-        <div class="countdown-unit"><strong id="countdown-days">—</strong><span>Days</span></div>
-        <div class="countdown-unit"><strong id="countdown-hours">—</strong><span>Hours</span></div>
-        <div class="countdown-unit"><strong id="countdown-minutes">—</strong><span>Minutes</span></div>
-        <div class="countdown-unit"><strong id="countdown-seconds">—</strong><span>Seconds</span></div>
-      </div>
-      <p class="conference-countdown-note">Opening: 19 February 2027 · 9:00 a.m. IST (UTC+05:30)</p>
-      <noscript>Enable JavaScript to see the live countdown.</noscript>
-    </section>
+    <aside class="delegate-opportunities" id="opportunities" aria-labelledby="opportunitiesTitle">
+      <h2 id="opportunitiesTitle">For registered early-career faculty and postdoctoral researchers</h2>
+      <ul>
+        <li><strong>10 travel reimbursement slots</strong>Up to ₹5,000 per person</li>
+        <li><strong>15 short talk slots</strong>Present your research at the conference</li>
+      </ul>
+    </aside>
 
     <!-- Focal CTA Cluster -->
     <div class="hero-cta-cluster">
@@ -2785,6 +2787,18 @@ p:not(:where(.hero-content *, .section-header-centered *, .ips-emblem-box *,
         <span>Sponsorship Packages</span>
       </a>
     </div>
+
+    <section id="conferenceCountdown" class="conference-countdown" aria-label="Conference countdown">
+      <p id="countdownStatus" class="conference-countdown-title" aria-live="polite">Until the conference begins</p>
+      <div class="countdown-units" role="timer" aria-live="off" aria-label="Time remaining to the conference opening">
+        <div class="countdown-unit"><strong id="countdown-days">—</strong><span>Days</span></div>
+        <div class="countdown-unit"><strong id="countdown-hours">—</strong><span>Hours</span></div>
+        <div class="countdown-unit"><strong id="countdown-minutes">—</strong><span>Minutes</span></div>
+        <div class="countdown-unit"><strong id="countdown-seconds">—</strong><span>Seconds</span></div>
+      </div>
+      <p class="conference-countdown-note">Opening: 19 February 2027 · 9:00 a.m. IST (UTC+05:30)</p>
+      <noscript>Enable JavaScript to see the live countdown.</noscript>
+    </section>
 
     <!-- Quick Unboxed Document Links with Awesome PDF downloads -->
     <div class="hero-quick-downloads">
@@ -3225,15 +3239,6 @@ p:not(:where(.hero-content *, .section-header-centered *, .ips-emblem-box *,
           Tariffs + 18% GST Included — no additional GST is added to the displayed registration fees.
         </p>
       </div>
-
-      <aside class="delegate-opportunities" aria-labelledby="opportunitiesTitle">
-        <h3 id="opportunitiesTitle">Travel support and short talks</h3>
-        <p>Open to registered early-career faculty members and postdoctoral researchers.</p>
-        <ul>
-          <li><strong>10 slots</strong>Travel reimbursement of up to ₹5,000 per person</li>
-          <li><strong>15 slots</strong>Present your research in a short talk</li>
-        </ul>
-      </aside>
 
       <aside class="sbi-payment-guide" aria-labelledby="sbiGuideTitle">
         <span class="sbi-guide-kicker">PAYMENT GUIDE</span>
