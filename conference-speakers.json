@@ -1,5 +1,44 @@
 [
   {
+    "id": "puneet-kumar-bansal",
+    "name": "Prof. Puneet Kumar Bansal",
+    "role": "Invited Speaker",
+    "designation": "Professor, Department of Pharmacology",
+    "affiliation": "Central University of Punjab, Bathinda",
+    "image": "/assets/speakers/puneet-kumar-bansal.jpg",
+    "profile_url": "https://www.researchgate.net/profile/Puneet-Kumar-6",
+    "image_source": "https://i1.rgstatic.net/ii/profile.image/875200753176577-1585675528345_Q512/Puneet-Kumar-6.jpg",
+    "profile_status": "verified",
+    "verified_on": "2026-12-07",
+    "details_source": "Organizer confirmed the full name, university, and Professor designation. Publisher metadata for https://doi.org/10.1089/aivt.2023.0006 lists the full name and department. The matching ResearchGate profile uses Puneet Kumar and supplies the portrait."
+  },
+  {
+    "id": "prachi-srivastava",
+    "name": "Dr. Prachi Srivastava",
+    "role": "Invited Speaker",
+    "designation": "Associate Professor, Amity Institute of Biotechnology",
+    "affiliation": "Amity University Uttar Pradesh, Lucknow Campus",
+    "image": "/assets/speakers/prachi-srivastava-amity.jpg",
+    "profile_url": "https://www.amity.edu/lucknow/aib/faculty_details.aspx?mpgid=350&pgidtrail=350&facultyid=2038",
+    "image_source": "https://www.amity.edu/lucknow/aib/imagehandler.ashx?file=backoffice_uploaddirectory/Uploads/Faculty/2038Dr.Prachi.jpg",
+    "profile_status": "verified",
+    "verified_on": "2026-12-07"
+  },
+  {
+    "id": "ajay-prakash",
+    "name": "Dr. Ajay Prakash",
+    "role": "Invited Speaker",
+    "designation": "Associate Professor, Department of Pharmacology",
+    "affiliation": "PGIMER, Chandigarh",
+    "image": "/assets/speakers/ajay-prakash-pgimer.jpg",
+    "profile_url": "https://www.researchgate.net/profile/Ajay-Prakash-4",
+    "image_source": "https://i1.rgstatic.net/ii/profile.image/898966375890944-1591341694043_Q512/Ajay-Prakash-4.jpg",
+    "profile_status": "verified",
+    "verified_on": "2026-12-03",
+    "details_source": "His ORCID employment record (https://orcid.org/0000-0002-3487-8482) and ResearchGate profile list Associate Professor, Department of Pharmacology at PGIMER Chandigarh. His 2025 article (https://doi.org/10.4103/ijp.ijp_824_25) corroborates the department and affiliation.",
+    "image_source_note": "Portrait from the matching ResearchGate profile."
+  },
+  {
     "id": "anil-gaikwad",
     "name": "Dr. Anil Nilkanth Gaikwad",
     "role": "Invited Speaker",
