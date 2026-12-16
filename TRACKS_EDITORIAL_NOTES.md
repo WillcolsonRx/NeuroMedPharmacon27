@@ -1,9 +1,9 @@
-# Scientific programme: ten-track structure
+# Scientific programme: 16-track structure
 
-The ten tracks are an editorial conference programme, not a claim that any listed
+The 16 tracks are an editorial conference programme, not a claim that any listed
 intervention is clinically effective or that NIPER has endorsed this exact programme.
 
-The institutional alignment was checked against NIPER-Raebareli's official faculty
+The original ten tracks’ institutional alignment was checked against NIPER-Raebareli's official faculty
 research listing: https://niperraebareli.edu.in/faculty.html (accessed 26 October 2026).
 The listing includes neurodegeneration/neuroinflammation (Prof. Rakesh Kumar Singh),
 neurobiology of metabolism (Dr. Ashok K. Datusalia), ischemia-reperfusion injury
@@ -22,7 +22,7 @@ organizer's requested scope; listed approaches are research topics, not treatmen
 recommendations. Pharmacovigilance associations are explicitly described as
 hypothesis-generating and requiring validation.
 
-`conference-tracks.json` is the authoritative catalogue: exactly ten tracks,
+`conference-tracks.json` is the authoritative catalogue: 16 tracks including six under Others,
 exactly two Chemistry tracks and one Indigenous Systems & Ethnopharmacology track.
 The five requested category families are retained; Ethnopharmacology and Toxicology
 have their own filters for clear routing. `scripts/render-tracks.js` produces the

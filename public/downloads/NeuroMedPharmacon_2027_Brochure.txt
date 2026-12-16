@@ -48,6 +48,18 @@ Track 09: Indian Indigenous Systems & Ethnopharmacology
   Ayurveda, Siddha, Unani, and ethnobotanical knowledge; phytochemical characterization, formulation standardization, herb-drug interactions, safety, and mechanistic evaluation in neuro-metabolic disease models.
 Track 10: Toxicology & Safety Pharmacology
   Neurotoxicity, metabolic and organ toxicity, environmental exposures, genotoxicity, and preclinical safety assessment; mechanism-based biomarkers and alternative experimental models for evaluating therapeutic risks.
+Track 11: Cardiovascular Pharmacology
+  Research on hypertension, heart failure, arrhythmias and atherosclerosis, including therapies that affect cardiac function and vascular tone.
+Track 12: Pulmonary Pharmacology
+  Drug treatment of asthma, chronic obstructive pulmonary disease, pulmonary hypertension and lung fibrosis, including inhaled therapies.
+Track 13: Renal Pharmacology
+  Therapies for acute kidney injury, chronic kidney disease and diabetic nephropathy, including how kidney function affects drug dosing.
+Track 14: Gastrointestinal & Hepatic Pharmacology
+  Research on inflammatory bowel disease, gut motility, fatty liver disease and liver fibrosis, including the role of the gut microbiome in drug response.
+Track 15: Endocrine Pharmacology
+  Hormone signaling and drug therapies for diabetes, obesity, thyroid disease and adrenal disorders.
+Track 16: Immunopharmacology
+  Immune mechanisms in autoimmune disease, allergy and chronic inflammation, including the effects of biologics and other immune therapies.
 
 ================================================================================
 BROCHURE REGISTRATION TARIFF (INR Inclusive of 18% GST):

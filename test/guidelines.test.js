@@ -17,7 +17,7 @@ function recorder(){
  };return doc;}
  return {PDF,calls};
 }
-test('guidelines preserve all ten tracks, key instructions and dates without award or membership requirements',()=>{
+test('guidelines preserve all tracks, key instructions and dates without award or membership requirements',()=>{
  const {PDF,calls}=recorder(),doc=createGuidelinesPDF({PDF}),text=calls.map(c=>c.text).join(' ');
  assert.equal(doc.getNumberOfPages(),3);
  for(const track of tracks){assert.ok(text.includes('TR-'+track.id));assert.ok(text.includes(track.title));}
@@ -44,7 +44,7 @@ test('regeneration updates current and legacy PDF downloads with identical copie
 test('website and current text downloads omit withdrawn requirements and refresh PDF links',()=>{
  const html=fs.readFileSync('index.html','utf8');assert.equal(html,fs.readFileSync('public/index.html','utf8'));
  assert.doesNotMatch(html,/Young Scientist|Young Investigator Awards|value="Award"/i);
- assert.match(html,/Abstract_Guidelines\.pdf\?v=20261118-deadline/);assert.match(html,/Abstract_Template\.pdf\?v=20261112-guidelines/);
+ assert.match(html,/Abstract_Guidelines\.pdf\?v=20261216-tracks/);assert.match(html,/Abstract_Template\.pdf\?v=20261112-guidelines/);
  for(const file of ['NeuroMet_Pharmacon_2027_Abstract_Template.txt','NeuroMedPharmacon_2027_Abstract_Template.txt'])assert.doesNotMatch(fs.readFileSync('public/downloads/'+file,'utf8'),/award|membership|age <=/i);
  const headers=JSON.parse(fs.readFileSync('vercel.json','utf8')).headers.find(row=>row.source==='/downloads/(.*)').headers;
  assert.ok(headers.some(h=>h.key==='Cache-Control'&&h.value.includes('must-revalidate')&&!h.value.includes('immutable')));

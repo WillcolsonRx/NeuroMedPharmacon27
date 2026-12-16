@@ -22,7 +22,7 @@ function createSponsorshipProspectusPDF(options={}){
  out.paragraph('Industry sponsorship and exhibition opportunities for pharmaceutical, analytical instrumentation and biotechnology organizations.',{after:4});
  out.heading('Expected congress footprint');
  const start=out.y;
- const stats=[['300+','Peer-reviewed abstracts'],['10','Curated thematic tracks'],['30','Scientific talks'],['20+','Commercial exhibitors']];
+ const stats=[['300+','Peer-reviewed abstracts'],[String(require('../conference-tracks.json').tracks.length),'Curated thematic tracks'],['30','Scientific talks'],['20+','Commercial exhibitors']];
  for(let i=0;i<stats.length;i++){
   const x=i%2?108:18,y=start+Math.floor(i/2)*22;
   doc.setFillColor(245,248,251);doc.roundedRect(x,y-4,84,19,1.5,1.5,'F');

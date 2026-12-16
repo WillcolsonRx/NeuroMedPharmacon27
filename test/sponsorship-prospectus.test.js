@@ -24,5 +24,5 @@ test('prospectus retains commercial and voluntary terms while removing bank inst
 test('current and legacy sponsorship downloads are identical and website links bypass the old PDF cache',t=>{
  const targetDir=fs.mkdtempSync(path.join(os.tmpdir(),'nmp-sponsorship-'));t.after(()=>fs.rmSync(targetDir,{recursive:true,force:true}));
  const current=generateSponsorshipProspectusPDF({targetDir}),legacy=path.join(targetDir,'IPS_NorthZone_Sponsorship_Prospectus_2027.pdf');assert.deepEqual(fs.readFileSync(current),fs.readFileSync(legacy));
- const html=fs.readFileSync('index.html','utf8');assert.equal(html,fs.readFileSync('public/index.html','utf8'));assert.match(html,/Sponsorship_Prospectus\.pdf\?v=20261112-sponsorship/);assert.ok(!html.includes('wire transfer coordinates'));
+ const html=fs.readFileSync('index.html','utf8');assert.equal(html,fs.readFileSync('public/index.html','utf8'));assert.match(html,/Sponsorship_Prospectus\.pdf\?v=20261216-tracks/);assert.ok(!html.includes('wire transfer coordinates'));
 });

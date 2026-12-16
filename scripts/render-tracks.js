@@ -1,7 +1,7 @@
 const data = require('../conference-tracks.json');
 const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function validateTracks() {
-  if (data.tracks.length !== 10 || new Set(data.tracks.map(t => t.id)).size !== 10) throw Error('Conference must have exactly 10 distinct tracks');
+  if (!data.tracks.length) throw Error('Missing scientific tracks');
   const categories = new Map(data.categories.map(c=>[c.id,c.label]));
   if (data.tracks.some((t,i)=>t.id!==String(i+1).padStart(2,'0') || !categories.has(t.category))) throw Error('Invalid track ordering or category');
   if (data.tracks.filter(t=>t.category==='chemistry').length !== 2) throw Error('Exactly two chemistry tracks are required');
@@ -16,7 +16,7 @@ function replaceBlock(html, name, content) {
 }
 function renderTracks(html) {
   const categories=validateTracks();
-  const filters='<button type="button" class="track-filter-btn active" onclick="filterTracks(\'all\', this)">All 10 Tracks</button>\n'+data.categories.map(c=>`<button type="button" class="track-filter-btn" onclick="filterTracks('${c.id}', this)">${escape(c.label)}</button>`).join('\n');
+  const filters='<button type="button" class="track-filter-btn active" onclick="filterTracks(\'all\', this)">All '+data.tracks.length+' Tracks</button>\n'+data.categories.map(c=>`<button type="button" class="track-filter-btn" onclick="filterTracks('${c.id}', this)">${escape(c.label)}</button>`).join('\n');
   const cards=data.tracks.map(t=>{
     const value=`Track ${t.id}: ${t.title}`;
     return `<article class="track-card" data-category="${t.category}"><span class="track-number">TRACK ${t.id}</span><h3 class="track-title">${escape(t.title)}</h3><p class="track-desc">${escape(t.description)}</p><div class="track-card-footer"><span class="track-tag">${escape(categories.get(t.category))}</span><a class="track-submit-link" href="#abstracts" data-track="${escape(value)}" onclick="openAbstractWithTrack(this.dataset.track)">Submit Abstract &rarr;</a></div></article>`;

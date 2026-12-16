@@ -6,7 +6,8 @@
     {"id":"ai","label":"In-silico & AI Drug Design"},
     {"id":"repurposing","label":"Drug Repurposing & Network Pharmacology"},
     {"id":"indigenous","label":"Indigenous Systems & Ethnopharmacology"},
-    {"id":"toxicology","label":"Toxicology & Safety Pharmacology"}
+    {"id":"toxicology","label":"Toxicology & Safety Pharmacology"},
+    {"id":"others","label":"Others"}
   ],
   "tracks": [
     {"id":"01","category":"cns","title":"Neuropharmacology & Neurotherapeutics","description":"Neurodegeneration, neuroinflammation, synaptic dysfunction, epilepsy, and neuropsychiatric disorders; mechanistic target validation and experimental pharmacotherapeutics for CNS disease."},
@@ -18,6 +19,12 @@
     {"id":"07","category":"ai","title":"In-silico & AI-Driven Drug Design","description":"Molecular docking, molecular dynamics, QSAR, chemoinformatics, generative AI, and multi-omics integration; interpretable models and experimental validation of predictions for CNS, metabolic, and cancer targets."},
     {"id":"08","category":"repurposing","title":"Pharmacovigilance-Guided Drug Repurposing & Network Pharmacology","description":"Safety-signal analysis, real-world data, drug-target-disease networks, systems pharmacology, and pathway analysis to generate repurposing hypotheses for neuro-metabolic disorders and cancer. Signals require validation and do not establish causality or treatment efficacy."},
     {"id":"09","category":"indigenous","title":"Indian Indigenous Systems & Ethnopharmacology","description":"Ayurveda, Siddha, Unani, and ethnobotanical knowledge; phytochemical characterization, formulation standardization, herb-drug interactions, safety, and mechanistic evaluation in neuro-metabolic disease models."},
-    {"id":"10","category":"toxicology","title":"Toxicology & Safety Pharmacology","description":"Neurotoxicity, metabolic and organ toxicity, environmental exposures, genotoxicity, and preclinical safety assessment; mechanism-based biomarkers and alternative experimental models for evaluating therapeutic risks."}
+    {"id":"10","category":"toxicology","title":"Toxicology & Safety Pharmacology","description":"Neurotoxicity, metabolic and organ toxicity, environmental exposures, genotoxicity, and preclinical safety assessment; mechanism-based biomarkers and alternative experimental models for evaluating therapeutic risks."},
+    {"id":"11","category":"others","title":"Cardiovascular Pharmacology","description":"Research on hypertension, heart failure, arrhythmias and atherosclerosis, including therapies that affect cardiac function and vascular tone."},
+    {"id":"12","category":"others","title":"Pulmonary Pharmacology","description":"Drug treatment of asthma, chronic obstructive pulmonary disease, pulmonary hypertension and lung fibrosis, including inhaled therapies."},
+    {"id":"13","category":"others","title":"Renal Pharmacology","description":"Therapies for acute kidney injury, chronic kidney disease and diabetic nephropathy, including how kidney function affects drug dosing."},
+    {"id":"14","category":"others","title":"Gastrointestinal & Hepatic Pharmacology","description":"Research on inflammatory bowel disease, gut motility, fatty liver disease and liver fibrosis, including the role of the gut microbiome in drug response."},
+    {"id":"15","category":"others","title":"Endocrine Pharmacology","description":"Hormone signaling and drug therapies for diabetes, obesity, thyroid disease and adrenal disorders."},
+    {"id":"16","category":"others","title":"Immunopharmacology","description":"Immune mechanisms in autoimmune disease, allergy and chronic inflammation, including the effects of biologics and other immune therapies."}
   ]
 }

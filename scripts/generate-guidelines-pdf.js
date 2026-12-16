@@ -98,11 +98,13 @@ function createGuidelinesPDF(options={}){
  out.heading('2. Structured format — maximum 300 words');SPECIFICATIONS.forEach(([label,body],index)=>out.specification(label,body,index));
  out.newPage('Scientific tracks and key dates');out.heading('3. Choose one thematic track');
  out.paragraph('Select the most appropriate track in the online abstract-submission form.',{after:6});
- for(let i=0;i<5;i++){
+ const rows=Math.ceil(tracks.length/2);
+ for(let i=0;i<rows;i++){
   const y=out.y;let height=0;
-  for(const [track,x] of [[tracks[i],18],[tracks[i+5],108]]){
-   out.font(10.2,true);const lines=out.doc.splitTextToSize(track.title,78);
-   out.text('TR-'+track.id,x,y,8.5,true,[153,111,20]);out.text(lines,x,y+6,10.2,true,NAVY,{lineHeightFactor:1.4});height=Math.max(height,lines.length*5.1+9);
+  for(const [track,x] of [[tracks[i],18],[tracks[i+rows],108]]){
+   if(!track)continue;
+   out.font(9,true);const lines=out.doc.splitTextToSize(track.title,70);
+   out.text('TR-'+track.id,x,y,8.5,true,[153,111,20]);out.text(lines,x+14,y,9,true,NAVY,{lineHeightFactor:1.3});height=Math.max(height,lines.length*4.2+3);
   }out.y+=height;
  }
  out.y+=3;out.heading('4. Important dates');
