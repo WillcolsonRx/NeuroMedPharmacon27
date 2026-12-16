@@ -2,6 +2,18 @@
   "version": 2,
   "outputDirectory": "dist",
   "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/downloads/NeuroMet_Pharmacon_2027_Brochure.txt",
+      "destination": "/downloads/Brochure_NeuroMet_Pharmacon_2027.pdf",
+      "permanent": false
+    },
+    {
+      "source": "/downloads/NeuroMedPharmacon_2027_Brochure.txt",
+      "destination": "/downloads/Brochure_NeuroMet_Pharmacon_2027.pdf",
+      "permanent": false
+    }
+  ],
   "rewrites": [
     {
       "source": "/secretariat/reset",
