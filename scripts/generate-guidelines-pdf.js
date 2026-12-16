@@ -40,7 +40,7 @@ function layout({PDF=jsPDF}={}){
   text('NeuroMet Pharmacon-2027',left,15,19,true,[255,255,255]);
   text('Integrating AI, Drug Discovery, Therapeutics and Pharmacology',left,24,8.4,false,[216,226,237]);
   text('for Neurometabolic Disorders',left,29,8.4,false,[216,226,237]);
-  text('19–20 February 2027  |  Post-conference workshop: 21 February',left,37,8.3,false,[216,226,237]);
+  text('19–21 February 2027  |  Network Pharmacology & Meta Analysis Workshop: 21 February',left,37,8.3,false,[216,226,237]);
   text(kicker,left,54,8.2,true,MUTED);text(title,left,65,17,true,NAVY);y=75;
  }
  let opened=false;

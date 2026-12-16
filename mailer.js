@@ -243,7 +243,7 @@ async function sendDelegateConfirmation(db, registration) {
               <td>${(tier || 'early').toUpperCase()} RATE</td>
             </tr>
             <tr>
-              <td>A workshop of Network Pharmacology</td>
+              <td>Network Pharmacology & Meta Analysis Workshop</td>
               <td>${workshop ? 'Included (+₹600)' : 'Not Included'}</td>
             </tr>
             <tr>
@@ -260,7 +260,7 @@ async function sendDelegateConfirmation(db, registration) {
             </tr>
             <tr>
               <td>Conference Dates</td>
-              <td>19th – 20th February 2027; workshop: 21 February 2027</td>
+              <td>19–21 February 2027; Network Pharmacology & Meta Analysis Workshop: 21 February 2027</td>
             </tr>
             <tr>
               <td>Venue</td>
@@ -293,9 +293,9 @@ Your registration for NeuroMet Pharmacon-2027 is confirmed.
 - Affiliation: ${affiliation || 'Not supplied'}
 - Category: ${categoryLabel}
 - Tier: ${(tier || 'early').toUpperCase()} RATE
-- A workshop of Network Pharmacology: ${workshop ? 'Included (+₹600)' : 'Not Included'}
+- Network Pharmacology & Meta Analysis Workshop: ${workshop ? 'Included (+₹600)' : 'Not Included'}
 - Total Amount Remitted (Incl. 18% GST): ${currency === 'USD' ? '$' : '₹ '}${amount} ${currency}
-- Dates: 19th – 20th February 2027; workshop: 21 February 2027
+- Dates: 19–21 February 2027; Network Pharmacology & Meta Analysis Workshop: 21 February 2027
 - Venue: NIPER-Raebareli Lucknow Campus, Bijnor Road, Sarojini Nagar, Lucknow 226002
 
 Please present your Reference ID (${display_ref}) at registration desk for badge collection.
@@ -372,7 +372,7 @@ async function sendOrganizerNotification(db, registration) {
             <span class="item-val">${(tier || 'early').toUpperCase()} RATE</span>
           </div>
           <div class="item-row">
-            <span class="item-label">A workshop of Network Pharmacology:</span>
+            <span class="item-label">Network Pharmacology & Meta Analysis Workshop:</span>
             <span class="item-val">${workshop ? 'Included (+₹600)' : 'No'}</span>
           </div>
           <div class="item-row">
@@ -446,7 +446,7 @@ function submissionReceiptHtml(kind, submission, admin = false) {
     ? [['Conference Registration ID',submission.registration_ref || 'Legacy submission'],['Presenting author',submission.full_name],['Email',submission.email],['Abstract title',submission.title],['Scientific track',submission.category],['Presentation preference',submission.preference]]
     : [['Company',submission.company_name],['Contact person',submission.contact_person],['Email',submission.email],['Sponsorship tier',submission.tier],[submission.tier === 'Philanthropic' ? 'Contribution' : 'Total including 18% GST',['Custom','Philanthropic'].includes(submission.tier) ? 'Pending agreed quotation' : 'INR ' + Number(submission.amount).toLocaleString('en-IN')],['Transaction reference',submission.payment_ref || 'Not provided'],['Notes',submission.notes || '—'],...(submission.tier === 'Philanthropic' ? [['Support terms','One lunch and one dinner for one supporter; no commercial deliverables. Delegate registration is separate.']] : [])];
   const rows = fields.map(([label,value]) => `<tr><td style="padding:12px;border-bottom:1px solid #e2e8f0;color:#64748b;width:35%;vertical-align:top;">${escape(label)}</td><td style="padding:12px;border-bottom:1px solid #e2e8f0;color:#0f172a;overflow-wrap:anywhere;">${escape(value)}</td></tr>`).join('');
-  return `<!doctype html><html><body style="margin:0;background:#f1f5f9;font-family:Arial,sans-serif;color:#0f172a;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:24px 12px;"><table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;background:#fff;border:1px solid #e2e8f0;border-radius:8px;"><tr><td style="background:#060e18;border-bottom:4px solid #cba234;padding:28px;color:#fff;"><p style="color:#e2c477;font-size:12px;letter-spacing:2px;margin:0 0 12px;">OFFICIAL SUBMISSION RECEIPT</p><h1 style="font-family:Georgia,serif;font-size:26px;margin:0 0 10px;">NeuroMet Pharmacon-2027</h1><p style="font-size:13px;margin:0;color:#cbd5e1;">NIPER Raebareli &amp; Indian Pharmacological Society</p></td></tr><tr><td style="padding:28px;"><h2 style="font-family:Georgia,serif;font-size:22px;">${heading}</h2><p>${admin ? 'A new submission is ready for Secretariat review. Uploaded files are attached to this email.' : 'Thank you. Your submission has been recorded. Please keep this receipt for your records.'}</p><div style="background:#f8fafc;border:1px solid #cbd5e1;padding:18px;margin:20px 0;"><div style="font-size:12px;color:#64748b;">REFERENCE ID</div><strong style="font-size:21px;">${escape(submission.ref_id)}</strong><p style="font-size:13px;color:#334155;margin-bottom:0;">${status}</p></div><table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;font-size:14px;">${rows}</table><p style="font-size:13px;line-height:1.6;color:#64748b;margin-top:24px;">This receipt acknowledges submission only. It does not confirm scientific acceptance or bank settlement. Quote your reference ID when contacting the Secretariat.</p></td></tr><tr><td style="padding:18px;background:#f8fafc;font-size:12px;color:#64748b;text-align:center;">19–20 February 2027 · Post-conference workshop: 21 February 2027 · NIPER Raebareli, Lucknow Campus</td></tr></table></td></tr></table></body></html>`;
+  return `<!doctype html><html><body style="margin:0;background:#f1f5f9;font-family:Arial,sans-serif;color:#0f172a;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:24px 12px;"><table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;background:#fff;border:1px solid #e2e8f0;border-radius:8px;"><tr><td style="background:#060e18;border-bottom:4px solid #cba234;padding:28px;color:#fff;"><p style="color:#e2c477;font-size:12px;letter-spacing:2px;margin:0 0 12px;">OFFICIAL SUBMISSION RECEIPT</p><h1 style="font-family:Georgia,serif;font-size:26px;margin:0 0 10px;">NeuroMet Pharmacon-2027</h1><p style="font-size:13px;margin:0;color:#cbd5e1;">NIPER Raebareli &amp; Indian Pharmacological Society</p></td></tr><tr><td style="padding:28px;"><h2 style="font-family:Georgia,serif;font-size:22px;">${heading}</h2><p>${admin ? 'A new submission is ready for Secretariat review. Uploaded files are attached to this email.' : 'Thank you. Your submission has been recorded. Please keep this receipt for your records.'}</p><div style="background:#f8fafc;border:1px solid #cbd5e1;padding:18px;margin:20px 0;"><div style="font-size:12px;color:#64748b;">REFERENCE ID</div><strong style="font-size:21px;">${escape(submission.ref_id)}</strong><p style="font-size:13px;color:#334155;margin-bottom:0;">${status}</p></div><table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;font-size:14px;">${rows}</table><p style="font-size:13px;line-height:1.6;color:#64748b;margin-top:24px;">This receipt acknowledges submission only. It does not confirm scientific acceptance or bank settlement. Quote your reference ID when contacting the Secretariat.</p></td></tr><tr><td style="padding:18px;background:#f8fafc;font-size:12px;color:#64748b;text-align:center;">19–21 February 2027 · Network Pharmacology & Meta Analysis Workshop: 21 February 2027 · NIPER Raebareli, Lucknow Campus</td></tr></table></td></tr></table></body></html>`;
 }
 
 async function sendSubmissionEmails(db, kind, submission, attachments = []) {

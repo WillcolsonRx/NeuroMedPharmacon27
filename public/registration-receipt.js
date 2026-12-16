@@ -38,7 +38,7 @@
    doc.setFillColor(...navy);doc.rect(0,0,width,49,'F');doc.setFillColor(...gold);doc.rect(0,49,width,1.6,'F');
    text('OFFICIAL DELEGATE RECEIPT',margin,13,8.5,gold,'bold');
    text('NeuroMet Pharmacon-2027',margin,27,21,[255,255,255],'bold');
-   text('19-20 February 2027  |  Workshop: 21 February 2027',margin,37,9,[216,226,237]);
+   text('19-21 February 2027  |  Network Pharmacology & Meta Analysis Workshop',margin,37,9,[216,226,237]);
    text('REGISTRATION ID',margin,61,8,muted,'bold');
    doc.setFont('ReceiptSans','bold');doc.setFontSize(17);
    const id=doc.splitTextToSize(clean(fields.receiptRegId),110);

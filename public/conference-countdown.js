@@ -1,7 +1,7 @@
 (function (root) {
   'use strict';
   const START = Date.parse('2027-02-19T09:00:00+05:30');
-  const END = Date.parse('2027-02-20T18:00:00+05:30');
+  const END = Date.parse('2027-02-21T18:00:00+05:30');
   function conferenceCountdown(now) {
     const phase = now >= END ? 'ended' : now >= START ? 'active' : 'upcoming';
     const remaining = Math.max(0, Math.floor((START - now) / 1000));

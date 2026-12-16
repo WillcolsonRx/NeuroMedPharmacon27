@@ -1,15 +1,15 @@
 (function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.ConferenceShare=api;})(typeof globalThis!=='undefined'?globalThis:this,function(){
  'use strict';
  const canonical='https://neuro-med-pharmacon-27.vercel.app/';
- const url=canonical+'?share=20261118';
- const poster='/assets/social/neuromet-pharmacon-2027-share-20261118.png';
+ const url=canonical+'?share=20261216';
+ const poster='/assets/social/neuromet-pharmacon-2027-share-20261216.png';
  const title='NeuroMet Pharmacon-2027';
  function invitation(now=new Date()){
   const lines=[
    '*NeuroMet Pharmacon-2027*','',
    'Integrating AI, Drug Discovery, Therapeutics and Pharmacology for Neurometabolic Disorders','',
-   '• Conference: 19–20 February 2027',
-   '• Network Pharmacology workshop: 21 February 2027',
+   '• Conference: 19–21 February 2027',
+   '• Network Pharmacology & Meta Analysis Workshop: 21 February 2027',
    '• NIPER-Raebareli, Lucknow Campus',
    'In collaboration with Indian Pharmacological Society'
   ];

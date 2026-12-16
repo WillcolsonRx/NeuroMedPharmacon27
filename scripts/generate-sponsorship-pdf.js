@@ -28,7 +28,7 @@ function createSponsorshipProspectusPDF(options={}){
   doc.setFillColor(245,248,251);doc.roundedRect(x,y-4,84,19,1.5,1.5,'F');
   out.text(stats[i][0],x+4,y+3,14,true,NAVY);out.text(stats[i][1],x+4,y+10,8.8,false,MUTED);
  }
- out.y=start+43;out.paragraph('Two conference days (19–20 February) plus a post-conference workshop (21 February).',{size:9,gap:4.6,after:5,justify:false});
+ out.y=start+43;out.paragraph('19–21 February 2027 | Network Pharmacology & Meta Analysis Workshop on 21 February.',{size:9,gap:4.6,after:5,justify:false});
  out.heading('Commercial sponsorship packages');
  for(const pack of PACKAGES){
   const y=out.y;doc.setFillColor(248,250,252);doc.setDrawColor(221,229,237);doc.roundedRect(18,y-4,174,28,1.5,1.5,'FD');
