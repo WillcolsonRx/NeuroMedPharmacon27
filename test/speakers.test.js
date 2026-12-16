@@ -45,7 +45,7 @@ test('published speakers follow the organizer sequence before previously listed 
   'dhiraj-kabra','yogesh-kulkarni','rajeev-taliyan','rahul-verma','syed-ziaur-rahman','puneet-kumar-bansal',
   'jiban-jyoti-panda','rajnish-kumar','chhuttan-lal-meena','mahendra-bishnoi',
   'hemant-kumar','manoj-dandekar','pragyanshu-khare','sudipta-raha-roy','dinesh-kumar',
-  'karuna-shanker','kishor-mohanan','ashween-nannaware','anoop-kumar',
+  'karuna-shanker','awanish-mishra','nitesh-kumar','kishor-mohanan','ashween-nannaware','anoop-kumar',
   'ashutosh-kumar','ajay-prakash','uma-shanker-navik',
   'abhinav-kanwal','debapriya-garabadu','vikas-mishra','mandeep-arora','prachi-srivastava'
  ];

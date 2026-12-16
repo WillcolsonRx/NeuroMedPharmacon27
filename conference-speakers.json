@@ -140,13 +140,13 @@
     "id": "nitesh-kumar",
     "name": "Dr. Nitesh Kumar",
     "role": "Invited Speaker",
-    "designation": "",
-    "affiliation": "",
-    "image": null,
-    "profile_url": null,
-    "image_source": null,
-    "profile_status": "pending",
-    "verified_on": null
+    "designation": "Assistant Professor and Head, Department of Pharmacology and Toxicology",
+    "affiliation": "NIPER-Hajipur",
+    "image": "/assets/speakers/nitesh-kumar.jpg",
+    "profile_url": "https://niperhajipur.ac.in/nitesh-kumar/",
+    "image_source": "https://niperhajipur.ac.in/wp-content/uploads/2023/11/Nitesh.jpg",
+    "profile_status": "verified",
+    "verified_on": "2026-12-16"
   },
   {
     "id": "ritesh-kumar",
@@ -705,5 +705,17 @@
     "details_source": "Organizer supplied Senior Scientist. Official IICT scientific staff directory identifies StaffNo 1901 and lists grade Scientist-D.",
     "image": "/assets/speakers/linga-banoth.jpg",
     "image_source_note": "Matching public profile portrait downloaded unchanged."
+  },
+  {
+    "id": "awanish-mishra",
+    "name": "Dr. Awanish Mishra",
+    "role": "Invited Speaker",
+    "designation": "Assistant Professor, Department of Pharmacology and Toxicology",
+    "affiliation": "NIPER-Guwahati",
+    "image": "/assets/speakers/awanish-mishra.jpg",
+    "profile_url": "https://sites.google.com/niperguwahati.in/drawanishmishra",
+    "image_source": "https://niperguwahati.ac.in/img/people/Awanish.jpg",
+    "profile_status": "verified",
+    "verified_on": "2026-12-16"
   }
 ]
