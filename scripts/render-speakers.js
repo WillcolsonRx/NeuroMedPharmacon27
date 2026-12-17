@@ -19,7 +19,7 @@ function designationPriority(speaker) {
 }
 function renderSpeakers(html) {
   const seen = new Set();
-  const cards = speakers.filter(speaker => {
+  const published = speakers.filter(speaker => {
     if (!['verified','organizer_confirmed'].includes(speaker.profile_status)) return false;
     if (!speaker.affiliation || (speaker.profile_status === 'verified' && !speaker.designation)) return false;
     const key = speaker.name.toLowerCase().replace(/\b(dr|prof)\b/g,'').replace(/[^a-z]/g,'') + '|' + speaker.affiliation.toLowerCase().replace(/[^a-z]/g,'');
@@ -29,7 +29,18 @@ function renderSpeakers(html) {
   }).sort((a, b) =>
     (requestedPosition.get(a.id) ?? speakerOrder.length) - (requestedPosition.get(b.id) ?? speakerOrder.length)
     || designationPriority(a) - designationPriority(b)
-  ).map(speaker => {
+  );
+  // Keep the event markup in sync with the visible roster.
+  html = html.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g, (block, json) => {
+    const event = JSON.parse(json);
+    if (event['@type'] !== 'Event') return block;
+    event.performer = published.map(({name, affiliation}) => ({
+      '@type': 'Person', name, affiliation: {'@type': 'Organization', name: affiliation}
+    }));
+    return '<script type="application/ld+json">\n' +
+      JSON.stringify(event, null, 2).replace(/</g, '\\u003c') + '\n</script>';
+  });
+  const cards = published.map(speaker => {
     const initials = speaker.name.replace(/\b(?:Dr|Prof)\.?\s*/g,'').split(/\s+/).map(word => word[0]).join('');
     const portrait = speaker.image
       ? `<img src="${escape(speaker.image)}" alt="${escape(speaker.name)}" width="180" height="200" loading="lazy" decoding="async">`

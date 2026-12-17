@@ -67,3 +67,10 @@ test('namesake Dinesh Kumar speakers retain separate institutional cards',()=>{
   assert.ok(card.includes(speakers.find(s=>s.id===id).affiliation));
  }
 });
+
+test('event performers match published speaker cards in order',()=>{
+ const html=fs.readFileSync('index.html','utf8');
+ const event=JSON.parse(html.split('<script type="application/ld+json">')[1].split('</script>')[0]);
+ const roster=Array.from(html.matchAll(/data-speaker="([^"]+)"/g),m=>speakers.find(s=>s.id===m[1]));
+ assert.deepEqual(event.performer,roster.map(s=>({'@type':'Person',name:s.name,affiliation:{'@type':'Organization',name:s.affiliation}})));
+});
