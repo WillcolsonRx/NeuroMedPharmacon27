@@ -717,5 +717,17 @@
     "image_source": "https://niperguwahati.ac.in/img/people/Awanish.jpg",
     "profile_status": "verified",
     "verified_on": "2026-12-16"
+  },
+  {
+    "id": "syed-shadab-raza",
+    "name": "Prof. Syed Shadab Raza",
+    "role": "Speaker",
+    "designation": "Professor, Department of Biotechnology",
+    "affiliation": "Era University, Lucknow",
+    "image": "/assets/speakers/syed-shadab-raza.jpg",
+    "profile_url": "https://www.erauniversity.in/faculty-of-sciences/department/biotechnology/",
+    "image_source": "https://www.erauniversity.in/faculty-of-sciences/department/biotechnology/faculities/Prof-Syed-Shadab-Raza.jpeg",
+    "profile_status": "verified",
+    "verified_on": "2026-12-18"
   }
 ]

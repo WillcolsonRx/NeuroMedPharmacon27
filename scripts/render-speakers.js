@@ -49,7 +49,7 @@ function renderSpeakers(html) {
       ? `<a class="speaker-profile" href="${escape(speaker.profile_url)}" target="_blank" rel="noopener noreferrer">View profile <span aria-hidden="true">↗</span></a>` : '';
     const designation = speaker.designation ? `<p class="speaker-designation">${escape(speaker.designation)}</p>` : '';
     const profile = `${designation}<p class="speaker-affiliation">${escape(speaker.affiliation)}</p>${link}`;
-    return `<article class="speaker-card${speaker.role === 'Keynote Speaker' ? ' speaker-keynote' : ''}" data-speaker="${escape(speaker.id)}">${portrait}<p class="speaker-role">${escape(speaker.role)}</p><h3>${escape(speaker.name)}</h3>${profile}</article>`;
+    return `<article class="speaker-card${speaker.role === 'Keynote Speaker' ? ' speaker-keynote' : ''}" data-speaker="${escape(speaker.id)}">${portrait}<h3>${escape(speaker.name)}</h3>${profile}</article>`;
   }).join('\n');
   const pattern = /<!-- SPEAKER_CARDS_START -->[\s\S]*?<!-- SPEAKER_CARDS_END -->/;
   if (!pattern.test(html)) throw new Error('Speaker card markers are missing');

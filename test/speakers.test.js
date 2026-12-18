@@ -32,6 +32,8 @@ test('speaker catalogue publishes unique sourced portraits and omits unresolved 
  assert.equal((html.match(/data-speaker="yk-gupta"/g)||[]).length,1);
  assert.equal((html.match(/data-speaker="ashutosh-kumar"/g)||[]).length,1);
  assert.ok(!html.includes('Photo forthcoming'));
+ assert.ok(!html.includes('class="speaker-role"'));
+ assert.ok(html.includes('Keynote, Invited Speakers &amp; Resource Persons'));
  assert.ok(html.includes(speakers.find(s=>s.id==='ashutosh-kumar').image));
  assert.ok(html.includes('/assets/speakers/shyam-sharma-selected.jpg'));
  assert.equal(html,fs.readFileSync(path.join(__dirname,'..','public/index.html'),'utf8'));
@@ -51,7 +53,7 @@ test('published speakers follow the organizer sequence before previously listed 
  ];
  assert.deepEqual(ids.slice(0,expected.length),expected);
  assert.deepEqual(ids.slice(expected.length),[
-  'satyendra-rajput','n-shankaraiah','raj-kumar','bn-srikumar','kanthi-kiran-kondepudi',
+  'satyendra-rajput','n-shankaraiah','raj-kumar','syed-shadab-raza','bn-srikumar','kanthi-kiran-kondepudi',
   'k-srinivasan','sandip-bharate','linga-banoth','vinod-tiwari',
   'sachchidanand-tewari','dinesh-kumar-cbmr','ashok-jangra','priyanka-bajaj','ritesh-kumar','jayant-kumar'
  ]);
