@@ -31,7 +31,14 @@ test('category filters display the correct tracks and abstract links preselect t
  context.filterTracks('chemistry',button);assert.equal(cards.filter(c=>c.style.display==='flex').length,2);
  context.filterTracks('cns',button);assert.equal(cards.filter(c=>c.style.display==='flex').length,3);
  context.filterTracks('others',button);assert.equal(cards.filter(c=>c.style.display==='flex').length,6);
- context.filterTracks('all',button);assert.equal(cards.filter(c=>c.style.display==='flex').length,16);
+ assert.ok(!html.includes("filterTracks('all'"));
+ assert.ok(html.includes('class="track-filter-btn active" onclick="filterTracks(\'cns\', this)"'));
+ assert.equal((html.match(/class="track-card" data-category="cns">/g)||[]).length,3);
+ assert.equal((html.match(/class="track-card" data-category="[^"]+" style="display:none"/g)||[]).length,13);
+ for(const {id} of data.categories){
+  context.filterTracks(id,button);
+  assert.deepEqual(cards.map(c=>c.style.display==='flex'),data.tracks.map(t=>t.category===id));
+ }
  const track=`Track 16: ${data.tracks[15].title}`;context.openAbstractWithTrack(track);assert.equal(select.value,track);assert.equal(scrolled,true);
 });
 

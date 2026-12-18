@@ -16,10 +16,11 @@ function replaceBlock(html, name, content) {
 }
 function renderTracks(html) {
   const categories=validateTracks();
-  const filters='<button type="button" class="track-filter-btn active" onclick="filterTracks(\'all\', this)">All '+data.tracks.length+' Tracks</button>\n'+data.categories.map(c=>`<button type="button" class="track-filter-btn" onclick="filterTracks('${c.id}', this)">${escape(c.label)}</button>`).join('\n');
+  const defaultCategory = data.categories[0].id;
+  const filters = data.categories.map(c=>`<button type="button" class="track-filter-btn${c.id === defaultCategory ? ' active' : ''}" onclick="filterTracks('${c.id}', this)">${escape(c.label)}</button>`).join('\n');
   const cards=data.tracks.map(t=>{
     const value=`Track ${t.id}: ${t.title}`;
-    return `<article class="track-card" data-category="${t.category}"><span class="track-number">TRACK ${t.id}</span><h3 class="track-title">${escape(t.title)}</h3><p class="track-desc">${escape(t.description)}</p><div class="track-card-footer"><span class="track-tag">${escape(categories.get(t.category))}</span><a class="track-submit-link" href="#abstracts" data-track="${escape(value)}" onclick="openAbstractWithTrack(this.dataset.track)">Submit Abstract &rarr;</a></div></article>`;
+    return `<article class="track-card" data-category="${t.category}"${t.category === defaultCategory ? '' : ' style="display:none"'}><span class="track-number">TRACK ${t.id}</span><h3 class="track-title">${escape(t.title)}</h3><p class="track-desc">${escape(t.description)}</p><div class="track-card-footer"><span class="track-tag">${escape(categories.get(t.category))}</span><a class="track-submit-link" href="#abstracts" data-track="${escape(value)}" onclick="openAbstractWithTrack(this.dataset.track)">Submit Abstract &rarr;</a></div></article>`;
   }).join('\n');
   const options=data.categories.map(c=>`<optgroup label="${escape(c.label)}">`+data.tracks.filter(t=>t.category===c.id).map(t=>`<option value="${escape(`Track ${t.id}: ${t.title}`)}">${escape(`Track ${t.id}: ${t.title}`)}</option>`).join('')+'</optgroup>').join('\n');
   return replaceBlock(replaceBlock(replaceBlock(html,'TRACK_FILTERS',filters),'TRACK_CARDS',cards),'TRACK_OPTIONS',options);
