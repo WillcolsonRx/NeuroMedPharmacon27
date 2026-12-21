@@ -102,6 +102,63 @@ function fileLink(row,table,label){
 }
 function draftFor(row){const draft=state.drafts.get(row.id);if(draft&&draft.version===(row.decision_version||0))return draft;state.drafts.delete(row.id);return {id:row.id,version:row.decision_version||0,decision:row.decision,notes:row.review_notes||'',message:''};}
 function mailLabel(row){const status=row.notification_status;return status?`<span class="badge status-${escape(status)}">Email: ${escape(status.replaceAll('_',' '))}</span>${row.delivery_status?`<small>${escape(row.delivery_status)}</small>`:''}${row.notification_error?`<small>${escape(row.notification_error)}</small>`:''}`:'<small>No decision email finalized.</small>';}
+function registrationAction(row){
+ if(!row.ref_id)return '<td>Missing registration ID</td>';
+ return `<td><button type="button" data-remove-registration="${Number(row.id)}" aria-label="Delete registration for ${escape(row.full_name)}">Delete</button></td>`;
+}
+const deleteDialog=$('deleteRegistration');
+let deletion=null;
+$('recordBody').addEventListener('click',event=>{
+ const button=event.target.closest('[data-remove-registration]');
+ if(!button||state.table!=='registrations'||state.participants||deletion)return;
+ const row=state.rows.find(item=>item.id===Number(button.dataset.removeRegistration));
+ if(!row?.ref_id)return;
+ deletion={id:row.id,ref:row.ref_id};
+ $('deleteWho').textContent=[row.full_name,row.email,row.affiliation].filter(Boolean).join('\n');
+ $('deleteRef').textContent=RegistrationReference.display(row.ref_id);
+ $('deleteConfirmation').value='';
+ $('deleteProofLabel').hidden=!row.payment_proof;
+ $('deleteProof').checked=false;
+ $('deleteError').textContent='';
+ $('confirmDelete').disabled=true;
+ deleteDialog.showModal();
+});
+$('deleteConfirmation').addEventListener('input',()=>{
+ $('confirmDelete').disabled=$('deleteConfirmation').value.trim()!==$('deleteRef').textContent;
+});
+$('cancelDelete').addEventListener('click',()=>deleteDialog.close());
+deleteDialog.addEventListener('cancel',event=>{if($('cancelDelete').disabled)event.preventDefault();});
+deleteDialog.addEventListener('close',()=>{
+ deletion=null;
+ $('deleteWho').textContent=$('deleteRef').textContent=$('deleteConfirmation').value='';
+});
+$('confirmDelete').addEventListener('click',async()=>{
+ if(!deletion||$('confirmDelete').disabled)return;
+ const payload={...deletion,confirmation:$('deleteConfirmation').value.trim(),deleteProof:$('deleteProof').checked};
+ const controls=['cancelDelete','deleteConfirmation','deleteProof','confirmDelete'];
+ controls.forEach(id=>$(id).disabled=true);
+ $('deleteError').textContent='Deleting registration…';
+ try{
+  const result=await api('/registrations/delete',payload,{timeout:95000});
+  if(!result.deleted)throw Error('Deletion could not be verified. Refresh the list.');
+  invalidate();
+  controls.slice(0,3).forEach(id=>$(id).disabled=false);
+  deleteDialog.close();
+  if(state.rows.length===1&&state.page>0)state.page--;
+  const message=result.warning||'Registration '+payload.confirmation+' deleted.';
+  notice(message);
+  $('exportStatus').textContent=message;
+  const updates=await Promise.allSettled([loadRecords(true),loadUsage()]);
+  if(updates.some(r=>r.status==='rejected'))notice(message+' Refresh to update the totals.');
+ }catch(error){
+  $('deleteError').textContent=error.status===400||error.status===409?error.message:
+    'Unable to confirm deletion. Close this dialog and refresh before retrying.';
+ }finally{
+  if(deletion?.id!==payload.id)return;
+  controls.forEach(id=>$(id).disabled=false);
+  $('confirmDelete').disabled=true;
+ }
+});
 function renderRows(){
  if(state.table==='registrations'&&state.participants){
   $('recordHead').innerHTML='<tr>'+state.listHeaders.map(h=>'<th scope="col">'+escape(h)+'</th>').join('')+'</tr>';
@@ -115,10 +172,10 @@ function renderRows(){
   $('recordHead').innerHTML='<tr><th>Recipient</th><th>Type / Reference</th><th>Status</th><th>Details</th></tr>';
   $('recordBody').innerHTML=state.rows.map(row=>`<tr><td>${escape(row.recipient)}</td><td>${escape(row.type)}<br>${escape(RegistrationReference.display(row.ref_id))}</td><td>${escape(row.status)}</td><td>${escape(row.error_msg||row.message_id)}</td></tr>`).join('');
  }else{
-  $('recordHead').innerHTML='<tr><th>Name / Reference</th><th>Email</th><th>Category / Tier</th><th>Amount</th><th>Payment proof</th></tr>';
-  $('recordBody').innerHTML=state.rows.map(row=>`<tr><td>${escape(row.full_name||row.company_name)}<br>${escape(row.affiliation||'')}<br>${escape(RegistrationReference.display(row.ref_id))}</td><td>${escape(row.email)}</td><td>${escape(row.category||row.tier)}</td><td>INR ${Number(row.amount).toLocaleString('en-IN')}</td><td>${escape(row.payment_ref||'Unpaid inquiry')}<br>${fileLink(row,state.table,'Open proof')}</td></tr>`).join('');
+  $('recordHead').innerHTML='<tr><th>Name / Reference</th><th>Email</th><th>Category / Tier</th><th>Amount</th><th>Payment proof</th>'+(state.table==='registrations'?'<th>Action</th>':'')+'</tr>';
+  $('recordBody').innerHTML=state.rows.map(row=>`<tr><td>${escape(row.full_name||row.company_name)}<br>${escape(row.affiliation||'')}<br>${escape(RegistrationReference.display(row.ref_id))}</td><td>${escape(row.email)}</td><td>${escape(row.category||row.tier)}</td><td>INR ${Number(row.amount).toLocaleString('en-IN')}</td><td>${escape(row.payment_ref||'Unpaid inquiry')}<br>${fileLink(row,state.table,'Open proof')}</td>${state.table==='registrations'?registrationAction(row):''}</tr>`).join('');
  }
- if(!state.rows.length)$('recordBody').innerHTML='<tr><td colspan="5">No records in this view.</td></tr>';
+ if(!state.rows.length)$('recordBody').innerHTML=`<tr><td colspan="${state.table==='registrations'?6:5}">No records in this view.</td></tr>`;
  updateSelection();
 }
 function updateSelection(){$('selectionCount').textContent=state.selected.size+' selected';}

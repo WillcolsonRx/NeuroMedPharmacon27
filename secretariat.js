@@ -136,6 +136,10 @@ function createSecretariat({storage,fetchImpl=fetch,env=process.env}) {
     setSession(res,verified.access_token);res.json({ok:true});
   }));
   router.use(async(req,res,next)=>{try{req.admin=await identity(req);next();}catch(error){res.status(error.status||503).json({error:error.message});}});
+  router.post('/registrations/delete',route(async(req,res)=>{
+    const result=await require('./deleteRegistration').deleteRegistration(storage,req.body);
+    res.json(result);
+  }));
   router.get('/participants/:format',route(async(req,res)=>{
     const format=req.params.format;
     if(!['docx','xlsx'].includes(format))return res.status(404).end();
