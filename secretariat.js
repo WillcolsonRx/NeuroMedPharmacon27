@@ -136,11 +136,21 @@ function createSecretariat({storage,fetchImpl=fetch,env=process.env}) {
     setSession(res,verified.access_token);res.json({ok:true});
   }));
   router.use(async(req,res,next)=>{try{req.admin=await identity(req);next();}catch(error){res.status(error.status||503).json({error:error.message});}});
+  router.get('/participants/:format',route(async(req,res)=>{
+    const format=req.params.format;
+    if(!['docx','xlsx'].includes(format))return res.status(404).end();
+    const {buffer,filename}=await require('./registrationList').exportList(rpc,format);
+    res.attachment(filename).send(buffer);
+  }));
   router.get('/records/:table',route(async(req,res)=>{
     if(!['abstracts','registrations','sponsorships','mail_logs'].includes(req.params.table))return res.status(404).end();
     const page=Math.max(0,Number.parseInt(req.query.page,10)||0);
     const result=await rpc('secretariat_records',{p_table:req.params.table,p_page:page,p_limit:25,p_status:req.query.status || null});
     // Sign private files only when opened, not 25 times on every tab/page load.
+    if(req.params.table==='registrations' && req.query.view==='participants'){
+      const {participant,headers}=require('./registrationList');
+      return res.json({total:result.total,headers,rows:result.rows.map((row,i)=>participant(row,page*25+i+1))});
+    }
     if(req.params.table==='abstracts')result.templates=decisionTemplates;
     res.json(result);
   }));

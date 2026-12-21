@@ -50,18 +50,50 @@ action('enroll',async()=>{const factor=await api('/enroll',{});state.factorId=fa
 $('mfaForm').addEventListener('submit',async e=>{e.preventDefault();const button=e.target.querySelector('button');button.disabled=true;try{await api('/verify',{factorId:state.factorId,code:$('code').value});$('code').value='';$('setupKey').textContent='';$('setup').hidden=true;await session();notice('');}catch(error){failed(error);}finally{button.disabled=false;}});
 action('logout',async()=>{await api('/logout',{});state.cache.clear();location.reload();});
 action('refreshUsage',loadUsage);
+action('participantToggle',async()=>{
+ state.participants=!state.participants;
+ await loadRecords(true);
+});
+async function downloadList(format){
+ const status=$('exportStatus');
+ status.textContent='Preparing all registration pages…';
+ try{
+  const response=await fetch('/api/secretariat/participants/'+format,{cache:'no-store',credentials:'same-origin'});
+  if(!response.ok)throw Error((await response.json().catch(()=>null))?.error||'Download failed. Please retry.');
+  if(!response.headers.get('Content-Disposition')?.includes('.'+format))throw Error('Unexpected download response. Please sign in again.');
+  const url=URL.createObjectURL(await response.blob());
+  const link=document.createElement('a');
+  link.href=url;
+  link.download=response.headers.get('Content-Disposition').match(/filename="([^"]+)"/)?.[1]||'NeuroMet-Registrations.'+format;
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(url),30000);
+  status.textContent='Download started. Keep participant contact details private.';
+ }catch(error){status.textContent=error.message;}
+}
+action('downloadWord',()=>downloadList('docx'));
+action('downloadExcel',()=>downloadList('xlsx'));
+
 async function loadRecords(force=false){
  const table=state.table,page=state.page,status=table==='abstracts'?$('statusFilter').value:'';
- const key=`${table}:${page}:${status}`;const ticket=++state.loadId;state.controller?.abort();state.controller=new AbortController();showTab('records');
+ const participants=table==='registrations'&&Boolean(state.participants);
+ $('registrationTools').hidden=table!=='registrations';
+ $('participantToggle').setAttribute('aria-pressed',String(participants));
+ $('participantToggle').textContent=participants?'Back to payment details':'Participant list';
+ $('recordBody').closest('table').classList.toggle('participant-list',participants);
+ const key=`${table}:${page}:${status}:${participants}`;const ticket=++state.loadId;state.controller?.abort();state.controller=new AbortController();showTab('records');
  $('tableTitle').textContent={abstracts:'Abstract review',registrations:'Registrations',sponsorships:'Sponsorships',mail_logs:'Submission mail logs'}[table];
  $('filterLabel').hidden=table!=='abstracts';$('selectionActions').hidden=table!=='abstracts';
  $('tableHelp').textContent=table==='abstracts'?'Choose Oral, Poster, Revision or Rejection, preview the prepared letter, then finalize to send it. Internal notes are never included in the email.':'Submitted payment proofs require bank reconciliation. Open a file to generate a fresh private download link.';
+ if(participants){
+  $('tableTitle').textContent='Registered participants';
+  $('tableHelp').textContent='Affiliation is shown as submitted. Registered means a registration was received. Payment and invitation confirmations are separate.';
+ }
  delivery();
- const paint=result=>{state.rows=result.rows;state.total=result.total;if(result.templates)state.templates=result.templates;delivery(result.mailSettings);$('pageInfo').textContent=`Page ${page+1} · ${result.total} records`;$('recordsLoading').hidden=true;renderRows();navigation();};
+ const paint=result=>{state.listHeaders=result.headers;state.rows=result.rows;state.total=result.total;if(result.templates)state.templates=result.templates;delivery(result.mailSettings);$('pageInfo').textContent=`Page ${page+1} · ${result.total} records`;$('recordsLoading').hidden=true;renderRows();navigation();};
  const cached=state.cache.get(key);
  if(!force&&cached&&Date.now()-cached.at<15000){paint(cached.data);return;}
  $('recordsLoading').hidden=false;$('recordHead').replaceChildren();$('recordBody').replaceChildren();
- try{const result=await api(`/records/${table}?page=${page}&status=${encodeURIComponent(status)}`,undefined,{signal:state.controller.signal});if(ticket!==state.loadId)return;remember(key,result);paint(result);}
+ try{const result=await api(`/records/${table}?page=${page}&status=${encodeURIComponent(status)}${participants?'&view=participants':''}`,undefined,{signal:state.controller.signal});if(ticket!==state.loadId)return;remember(key,result);paint(result);}
  finally{if(ticket===state.loadId)$('recordsLoading').hidden=true;}
 }
 function fileLink(row,table,label){
@@ -71,6 +103,11 @@ function fileLink(row,table,label){
 function draftFor(row){const draft=state.drafts.get(row.id);if(draft&&draft.version===(row.decision_version||0))return draft;state.drafts.delete(row.id);return {id:row.id,version:row.decision_version||0,decision:row.decision,notes:row.review_notes||'',message:''};}
 function mailLabel(row){const status=row.notification_status;return status?`<span class="badge status-${escape(status)}">Email: ${escape(status.replaceAll('_',' '))}</span>${row.delivery_status?`<small>${escape(row.delivery_status)}</small>`:''}${row.notification_error?`<small>${escape(row.notification_error)}</small>`:''}`:'<small>No decision email finalized.</small>';}
 function renderRows(){
+ if(state.table==='registrations'&&state.participants){
+  $('recordHead').innerHTML='<tr>'+state.listHeaders.map(h=>'<th scope="col">'+escape(h)+'</th>').join('')+'</tr>';
+  $('recordBody').innerHTML=state.rows.map(values=>'<tr>'+values.map(value=>'<td>'+escape(value)+'</td>').join('')+'</tr>').join('')||'<tr><td colspan="6">No registrations yet.</td></tr>';
+  return;
+ }
  if(state.table==='abstracts'){
   $('recordHead').innerHTML='<tr><th>Select</th><th>Author / Reference</th><th>Abstract</th><th>Decision and message</th><th>Finalize / Delivery</th></tr>';
   $('recordBody').innerHTML=state.rows.map(row=>{const draft=draftFor(row);return `<tr><td><input type="checkbox" aria-label="Select ${escape(RegistrationReference.display(row.ref_id))}" data-select="${row.id}" ${state.selected.has(row.id)?'checked':''} ${row.decision==='pending'?'disabled':''}></td><td>${escape(row.full_name)}<br>${escape(row.email)}<br><strong>${escape(RegistrationReference.display(row.ref_id))}</strong><br><small>Registration: ${escape(RegistrationReference.display(row.registration_ref)||'Legacy submission')}</small></td><td><strong>${escape(row.title)}</strong><br>${escape(row.category)}<br>Requested: ${escape(row.preference||'Oral Communication')}<br>${fileLink(row,'abstracts',row.document_filename||'Word abstract')}${!row.document_path?`<details><summary>Legacy text</summary>${escape(row.body)}</details>`:''}</td><td><select data-decision="${row.id}" aria-label="Final presentation decision">${Object.entries(labels).map(([key,label])=>`<option value="${key}" ${draft.decision===key?'selected':''}>${label}</option>`).join('')}</select><details><summary>Ready message snippet</summary><p data-snippet="${row.id}">${escape(state.templates[draft.decision]?.message||'Select a decision to use its ready-made message.')}</p></details><label class="compact-label">Internal notes (not emailed)<textarea data-notes="${row.id}" maxlength="4000" rows="2">${escape(draft.notes)}</textarea></label><details><summary>Presenter instructions (optional)</summary><textarea data-message="${row.id}" maxlength="4000" rows="3" aria-label="Instructions included in decision email">${escape(draft.message)}</textarea></details></td><td><button data-preview="${row.id}">Preview &amp; finalize</button><button data-save="${row.id}" class="secondary">Save notes only</button><div class="delivery-state">${mailLabel(row)}</div></td></tr>`;}).join('');
