@@ -5,8 +5,8 @@ const CONTACT='neurometpharmacon27@gmail.com';
 const PHONE='(+91) 9250446799';
 const NAVY=[7,23,41],MUTED=[91,110,130],GOLD=[153,111,20];
 const PACKAGES=[
- {name:'Platinum sponsor',amount:'INR 1,00,000 + 18% GST',benefits:'Space for one display booth; two complimentary registrations; displayed as a sponsor of the conference.'},
- {name:'Gold sponsor',amount:'INR 50,000 + 18% GST',benefits:'Space for one display booth; one complimentary registration; displayed as a sponsor of the conference.'},
+ {name:'Platinum sponsor',amount:'INR 1,00,000 + 18% GST',benefits:'One 6 m × 3 m exhibition stall; two complimentary registrations; displayed as a sponsor of the conference.'},
+ {name:'Gold sponsor',amount:'INR 50,000 + 18% GST',benefits:'One 3 m × 3 m exhibition stall; one complimentary registration; displayed as a sponsor of the conference.'},
  {name:'Silver sponsor',amount:'INR 25,000 + 18% GST',benefits:'One complimentary registration; no display booth; displayed as a sponsor of the conference.'}
 ];
 const TERMS=[
