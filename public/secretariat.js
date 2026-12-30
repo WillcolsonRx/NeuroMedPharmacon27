@@ -40,7 +40,9 @@ function showTab(view){
 async function session(){
  const user=await api('/session');$('loginPanel').hidden=true;$('logout').hidden=false;$('account').textContent='Signed in as '+user.email;
  if(user.mfaRequired){$('mfaPanel').hidden=false;const {factors}=await api('/factors');state.factorId=factors[0]?.id;if(state.factorId)$('enrollHelp').textContent='Enter the code for '+(factors[0].friendly_name||'your authenticator')+'.';$('enroll').hidden=Boolean(state.factorId);return;}
- $('mfaPanel').hidden=true;$('workspace').hidden=false;await loadRecords();
+ $('mfaPanel').hidden=true;$('workspace').hidden=false;
+ if(location.hash.startsWith('#delegate=')){await scanDelegate();return;}
+ await loadRecords();
  // Storage statistics are optional; never hold up the abstract review screen.
  loadUsage().catch(()=>{$('usage').textContent='Submission totals are temporarily unavailable. Review records remain available.';});
 }
@@ -96,15 +98,12 @@ async function loadRecords(force=false){
  try{const result=await api(`/records/${table}?page=${page}&status=${encodeURIComponent(status)}${participants?'&view=participants':''}`,undefined,{signal:state.controller.signal});if(ticket!==state.loadId)return;remember(key,result);paint(result);}
  finally{if(ticket===state.loadId)$('recordsLoading').hidden=true;}
 }
-function fileLink(row,table,label){
- const present=table==='abstracts'?row.document_path:row.payment_proof;
- return present?`<a href="/api/secretariat/files/${table}/${Number(row.id)}" target="_blank" rel="noopener noreferrer">${escape(label)}</a>`:'';
-}
 function draftFor(row){const draft=state.drafts.get(row.id);if(draft&&draft.version===(row.decision_version||0))return draft;state.drafts.delete(row.id);return {id:row.id,version:row.decision_version||0,decision:row.decision,notes:row.review_notes||'',message:''};}
 function mailLabel(row){const status=row.notification_status;return status?`<span class="badge status-${escape(status)}">Email: ${escape(status.replaceAll('_',' '))}</span>${row.delivery_status?`<small>${escape(row.delivery_status)}</small>`:''}${row.notification_error?`<small>${escape(row.notification_error)}</small>`:''}`:'<small>No decision email finalized.</small>';}
 function registrationAction(row){
- if(!row.ref_id)return '<td>Missing registration ID</td>';
- return `<td><button type="button" data-remove-registration="${Number(row.id)}" aria-label="Delete registration for ${escape(row.full_name)}">Delete</button></td>`;
+ const qr=`<button type="button" data-qr="${Number(row.id)}">View QR</button>`;
+ if(!row.ref_id)return '<td>'+qr+'</td>';
+ return `<td>${qr}<button type="button" data-remove-registration="${Number(row.id)}" aria-label="Delete registration for ${escape(row.full_name)}">Delete</button></td>`;
 }
 const deleteDialog=$('deleteRegistration');
 let deletion=null;
@@ -159,6 +158,10 @@ $('confirmDelete').addEventListener('click',async()=>{
   $('confirmDelete').disabled=true;
  }
 });
+function fileLink(row,table,label){
+ const present=table==='abstracts'?row.document_path:row.payment_proof;
+ return present?`<a href="/api/secretariat/files/${table}/${Number(row.id)}" target="_blank" rel="noopener noreferrer">${escape(label)}</a>`:'';
+}
 function renderRows(){
  if(state.table==='registrations'&&state.participants){
   $('recordHead').innerHTML='<tr>'+state.listHeaders.map(h=>'<th scope="col">'+escape(h)+'</th>').join('')+'</tr>';
@@ -239,4 +242,41 @@ async function loadQueue(force=false){
 action('queueTab',()=>loadQueue());action('refreshQueue',()=>loadQueue(true));action('queuePrev',async()=>{state.queuePage=Math.max(0,state.queuePage-1);await loadQueue();});action('queueNext',async()=>{if((state.queuePage+1)*25<state.queueTotal)state.queuePage++;await loadQueue();});
 action('pauseQueue',async()=>{await api('/pause',{paused:true});invalidate();await loadQueue(true);});action('resumeQueue',async()=>{await api('/pause',{paused:false});invalidate();await loadQueue(true);});
 $('queueBody').addEventListener('click',async e=>{const id=e.target.dataset.retry||e.target.dataset.cancel||e.target.dataset.resolve;if(!id)return;const button=e.target;button.disabled=true;try{if(e.target.dataset.resolve){const evidence=prompt('After checking provider logs or Sent Mail, record what you found (at least 20 characters).');if(!evidence)return;const sent=confirm('Was this message definitely accepted/sent? OK marks sent. Cancel offers a separate resend confirmation.');if(!sent&&!confirm('Have you verified this message was NOT sent? Confirming requeues it and can send another email.'))return;await api('/resolve',{id,outcome:sent?'confirmed_sent':'confirmed_not_sent',evidence});}else await api(e.target.dataset.cancel?'/cancel':'/retry',{id});invalidate();await loadQueue(true);}catch(error){failed(error);}finally{button.disabled=false;}});
+const delegateCard=$('delegateCard');
+$('closeDelegate').onclick=()=>delegateCard.close();
+delegateCard.addEventListener('close',()=>{
+ $('delegateDetails').replaceChildren();
+ if(!$('pageInfo').textContent.trim())loadRecords().catch(failed);
+});
+function showDelegate(row){
+ const path='/api/secretariat/registrations/'+Number(row.id)+'/qr.png';
+ const reference=RegistrationReference.display(row.ref_id)||'Registration '+row.id;
+ const fields=[
+  ['Email',row.email],['Phone',row.phone],['Affiliation',row.affiliation],
+  ['Category',row.category],['Tier',row.tier],['Workshop',row.workshop==null?'—':Number(row.workshop)?'Yes':'No'],
+  ['Amount',(row.currency||'INR')+' '+Number(row.amount).toLocaleString('en-IN')],
+  ['Payment reference',row.payment_ref],['Registered',new Date(row.created_at).toLocaleString('en-IN')]
+ ];
+ $('delegateTitle').textContent=row.full_name;
+ $('delegateDetails').innerHTML=`<div class="qrBlock"><img src="${path}" alt="Delegate QR code"><strong>${escape(reference)}</strong><a download="Delegate-${Number(row.id)}.png" href="${path}">Download QR (PNG)</a></div>
+ <dl>${fields.map(([k,v])=>`<dt>${k}</dt><dd>${escape(v||'—')}</dd>`).join('')}</dl>
+ ${fileLink(row,'registrations','Open payment proof')}<p>Registration alone does not confirm payment.</p>`;
+ $('delegateDetails').querySelector('img').onerror=()=>{$('delegateDetails').querySelector('.qrBlock').textContent='QR unavailable. Refresh and sign in again.';};
+ if(!delegateCard.open)delegateCard.showModal();
+}
+$('recordBody').addEventListener('click',e=>{
+ const button=e.target.closest('[data-qr]');
+ if(button&&state.table==='registrations')showDelegate(state.rows.find(r=>Number(r.id)===Number(button.dataset.qr)));
+});
+async function scanDelegate(){
+ const code=location.hash.slice('#delegate='.length);
+ try{
+  const row=await api('/registrations/lookup',{code});
+  history.replaceState(null,'',location.pathname);
+  showDelegate(row);
+ }catch(error){failed(error);loadRecords().catch(failed);}
+}
+window.addEventListener('hashchange',()=>{
+ if(!$('workspace').hidden&&location.hash.startsWith('#delegate='))scanDelegate();
+});
 session().catch(error=>notice(error.message==='Please sign in'?'':error.message));

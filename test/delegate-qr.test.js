@@ -1,0 +1,40 @@
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const express=require('express');
+const {PNG}=require('pngjs');
+const decode=require('jsqr');
+const {createSecretariat}=require('../secretariat');
+test('staff-only QR round trip for existing and new delegates',async t=>{
+ const origin='https://conference.example.test';
+ const rows=[{id:1,full_name:'Test Delegate',created_at:'2026-10-01',email:'test@example.test',payment_proof:'private/path'}];
+ const storage={request:async()=>[{}],rpc:async(name,args)=>{
+  assert.equal(name,'secretariat_record');assert.equal(args.p_table,'registrations');
+  return rows.find(r=>r.id===args.p_id);
+ }};
+ const app=express();app.use(express.json());
+ app.use(createSecretariat({storage,env:{APP_URL:origin,SUPABASE_URL:origin,SUPABASE_SERVICE_ROLE_KEY:'x'.repeat(48)},fetchImpl:async()=>({ok:true,json:async()=>({id:'staff'})})}));
+ const server=app.listen(0,'127.0.0.1');await new Promise(resolve=>server.once('listening',resolve));t.after(()=>server.close());
+ const base='http://127.0.0.1:'+server.address().port+'/registrations/';
+ const cookie=aal=>'__Host-nmp_session=h.'+Buffer.from(JSON.stringify({aal})).toString('base64url')+'.s';
+ const headers={cookie:cookie('aal2'),origin,'content-type':'application/json'};
+ const lookup=(code,h=headers)=>fetch(base+'lookup',{method:'POST',headers:h,body:JSON.stringify({code})});
+ const scan=async id=>{
+  const res=await fetch(base+id+'/qr.png',{headers});
+  assert.equal(res.headers.get('cache-control'),'no-store');
+  const {data,width,height}=PNG.sync.read(Buffer.from(await res.arrayBuffer()));
+  const link=new URL(decode(new Uint8ClampedArray(data),width,height).data);
+  assert.equal(link.origin+link.pathname,origin+'/secretariat');
+  assert.match(link.hash,/^#delegate=\d+\.[\w-]{43}$/);
+  return link.hash.slice(10);
+ };
+ assert.equal((await fetch(base+'1/qr.png')).status,401);
+ const first=await scan(1);
+ assert.equal((await lookup(first,{...headers,cookie:cookie('aal1')})).status,403);
+ assert.equal((await lookup(first,{...headers,origin:'https://other.test'})).status,403);
+ rows.push({...rows[0],id:2});assert.notEqual(first,await scan(2));
+ rows[0].full_name='Updated';assert.equal(await scan(1),first);
+ const profile=await (await lookup(first)).json();
+ assert.equal(profile.full_name,'Updated');assert.equal(profile.payment_proof,true);
+ assert.equal((await lookup(first.replace('1.','2.'))).status,404);
+ rows.shift();assert.equal((await lookup(first)).status,404);
+});

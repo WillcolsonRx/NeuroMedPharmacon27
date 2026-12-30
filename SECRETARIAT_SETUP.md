@@ -207,3 +207,14 @@ password update. Existing verified MFA factors still require an authenticator
 code. Successful password changes clear the browser session and request global
 sign-out; return to staff login with the new password. Membership and MFA factors
 are not deleted. There is no new database migration for this recovery update.
+
+### Delegate QR lookup
+Every stored registration has a deterministic staff lookup URL. The PNG is rendered
+on demand under Registrations → View QR, without a migration, batch job or email.
+Scanning opens the protected staff page. The fragment contains a record ID and
+HMAC, never contact or payment fields. This is not proof of payment or a NeuroPass
+access credential. Deletion removes the lookup. Use the canonical APP_URL.
+For a dedicated signing key set DELEGATE_QR_SECRET (at least 32 random bytes, encoded
+as hex) before printing. Otherwise the server uses SUPABASE_SERVICE_ROLE_KEY
+with a purpose-specific message. Changing the effective key invalidates printed
+codes. Keep it stable and private. Reprint after any intentional change.

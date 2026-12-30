@@ -136,6 +136,7 @@ function createSecretariat({storage,fetchImpl=fetch,env=process.env}) {
     setSession(res,verified.access_token);res.json({ok:true});
   }));
   router.use(async(req,res,next)=>{try{req.admin=await identity(req);next();}catch(error){res.status(error.status||503).json({error:error.message});}});
+  require('./delegateQr').mount(router,rpc,env,route);
   router.post('/registrations/delete',route(async(req,res)=>{
     const result=await require('./deleteRegistration').deleteRegistration(storage,req.body);
     res.json(result);
