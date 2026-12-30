@@ -116,7 +116,7 @@ function createSecretariat({storage,fetchImpl=fetch,env=process.env}) {
     res.setHeader('Set-Cookie',`${COOKIE}=; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=0`);
     res.json({ok:true});
   }));
-  router.get('/session',route(async(req,res)=>{const user=await identity(req,false);res.json({email:user.email,mfaRequired:user.aal!=='aal2'});}));
+  router.get('/session',route(async(req,res)=>{const user=await identity(req,false);res.json({email:user.email,mfaRequired:user.aal!=='aal2',neuroPass:user.aal==='aal2'&&require('./neuropass').allowed(env,user.id)});}));
   router.get('/factors',route(async(req,res)=>{
     const user=await identity(req,false);
     res.json({factors:(user.factors || []).filter(f=>f.factor_type==='totp'&&f.status==='verified').map(f=>({id:f.id,friendly_name:f.friendly_name}))});
@@ -136,6 +136,7 @@ function createSecretariat({storage,fetchImpl=fetch,env=process.env}) {
     setSession(res,verified.access_token);res.json({ok:true});
   }));
   router.use(async(req,res,next)=>{try{req.admin=await identity(req);next();}catch(error){res.status(error.status||503).json({error:error.message});}});
+  require('./neuropass').mount(router,storage,env);
   require('./delegateQr').mount(router,rpc,env,route);
   router.post('/registrations/delete',route(async(req,res)=>{
     const result=await require('./deleteRegistration').deleteRegistration(storage,req.body);
@@ -155,6 +156,15 @@ function createSecretariat({storage,fetchImpl=fetch,env=process.env}) {
     if(req.params.table==='registrations' && req.query.view==='participants'){
       const {participant,headers}=require('./registrationList');
       return res.json({total:result.total,headers,rows:result.rows.map((row,i)=>participant(row,page*25+i+1))});
+    }
+    if(req.params.table==='registrations' && env.NEUROPASS_MANAGED==='true'){
+      const np=require('./neuropass');
+      if(np.allowed(env,req.admin.id)){
+        try{
+          const badges=await np.command(storage,'badges',{ids:result.rows.map(r=>r.id)},req.admin.id,env);
+          for(const row of result.rows)row.accessBadge=badges[row.id];
+        }catch{ /* Integration maintenance must not block registration review. */ }
+      }
     }
     if(req.params.table==='abstracts')result.templates=decisionTemplates;
     res.json(result);

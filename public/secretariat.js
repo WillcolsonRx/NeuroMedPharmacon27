@@ -33,6 +33,7 @@ function delivery(settings){
  $('finalizeDecision').disabled=Boolean(value.paused);
 }
 function showTab(view){
+ $('npPanel').hidden=view!=='np';$('npTab').setAttribute('aria-pressed',String(view==='np'));
  state.view=view;$('recordsPanel').hidden=view!=='records';$('queuePanel').hidden=view!=='queue';
  document.querySelectorAll('[data-table]').forEach(b=>b.setAttribute('aria-pressed',String(view==='records'&&b.dataset.table===state.table)));
  $('queueTab').setAttribute('aria-pressed',String(view==='queue'));
@@ -40,7 +41,7 @@ function showTab(view){
 async function session(){
  const user=await api('/session');$('loginPanel').hidden=true;$('logout').hidden=false;$('account').textContent='Signed in as '+user.email;
  if(user.mfaRequired){$('mfaPanel').hidden=false;const {factors}=await api('/factors');state.factorId=factors[0]?.id;if(state.factorId)$('enrollHelp').textContent='Enter the code for '+(factors[0].friendly_name||'your authenticator')+'.';$('enroll').hidden=Boolean(state.factorId);return;}
- $('mfaPanel').hidden=true;$('workspace').hidden=false;
+ state.np=user.neuroPass;$('mfaPanel').hidden=true;$('workspace').hidden=false;
  if(location.hash.startsWith('#delegate=')){await scanDelegate();return;}
  await loadRecords();
  // Storage statistics are optional; never hold up the abstract review screen.
@@ -101,7 +102,9 @@ async function loadRecords(force=false){
 function draftFor(row){const draft=state.drafts.get(row.id);if(draft&&draft.version===(row.decision_version||0))return draft;state.drafts.delete(row.id);return {id:row.id,version:row.decision_version||0,decision:row.decision,notes:row.review_notes||'',message:''};}
 function mailLabel(row){const status=row.notification_status;return status?`<span class="badge status-${escape(status)}">Email: ${escape(status.replaceAll('_',' '))}</span>${row.delivery_status?`<small>${escape(row.delivery_status)}</small>`:''}${row.notification_error?`<small>${escape(row.notification_error)}</small>`:''}`:'<small>No decision email finalized.</small>';}
 function registrationAction(row){
- const qr=`<button type="button" data-qr="${Number(row.id)}">View QR</button>`;
+ const a=row.accessBadge;
+ const badge=a?`<small>${escape(a.state)} · ${a.access?'Eligible':'Ineligible'} · ${escape(a.delivery)} · QR v${Number(a.version)}</small>`:'';
+ const qr=badge+(['cancelled','blocked','revoked'].includes(a?.state)?'':`<button type="button" data-qr="${Number(row.id)}">View QR</button>`);
  if(!row.ref_id)return '<td>'+qr+'</td>';
  return `<td>${qr}<button type="button" data-remove-registration="${Number(row.id)}" aria-label="Delete registration for ${escape(row.full_name)}">Delete</button></td>`;
 }
@@ -280,3 +283,72 @@ window.addEventListener('hashchange',()=>{
  if(!$('workspace').hidden&&location.hash.startsWith('#delegate='))scanDelegate();
 });
 session().catch(error=>notice(error.message==='Please sign in'?'':error.message));
+
+let npOffset=0,npBusy=false;
+const npLabels={verify:'Verify payment',unverify:'Withdraw verification',approve:'Approve / reinstate',cancel:'Cancel registration',block:'Block access',print:'Print ID',replace:'Replace lost ID',revoke:'Revoke QR',sync:'Queue sync',retry:'Retry failures',reconcile:'Queue all records',extended:'Export all extended records',basic:'Export all basic records',batch:'Print eligible IDs'};
+const npTime=v=>v?new Date(v).toLocaleString('en-IN'):'None';
+async function npList(){
+ const d=await api('/neuropass',{op:'list',offset:npOffset});
+ const health={auth:'Authentication failed',ok:'Last transfer acknowledged',conflict:'Reconciliation required',retryable:'Temporarily unavailable'};
+ $('npHealth').textContent=(d.enabled?health[d.health]||'Awaiting first acknowledgement':'Sync disabled or configuration required')+
+  '\nLast success · '+npTime(d.last)+'   /   Last reconciliation queued · '+npTime(d.reconciled)+
+  (d.urgent?'\nPriority changes awaiting confirmation · '+d.urgent:'');
+ $('npSummary').innerHTML=Object.entries({total:'Registered',verified:'Verified',eligible:'Eligible',generated:'QR issued',synced:'Synced',pending:'Pending',failed:'Failed',revoked:'Revoked'}).map(([key,label])=>`<div>${label}<strong>${Number(d[key])}</strong></div>`).join('');
+ $('npRows').innerHTML=d.rows.map(r=>{
+  const options=['sync'];
+  if(r.status!=='deleted'){
+   options.push(r.paid?'unverify':'verify');
+   if(r.paid&&!['approved','revoked'].includes(r.status))options.push('approve');
+   if(r.access_eligibility)options.push('print');
+   if(r.paid&&['approved','revoked'].includes(r.status))options.push('replace');
+   if(r.status!=='revoked')options.push('block','cancel','revoke');
+  }
+  return `<tr><td>${escape(r.full_name||'Deleted #'+r.id)}<br>${escape(RegistrationReference.display(r.registration_number))}<br>${escape(r.institution)}</td>
+  <td>${r.paid?'Verified':'Unverified'} · ${escape(r.status)}<br><strong>${r.access_eligibility?'Eligible':'Ineligible'}</strong></td>
+  <td>${['revoked','deleted'].includes(r.status)?'Revoked':r.credential_version>1?'Replaced':'Generated'} · v${Number(r.credential_version)}</td>
+  <td>${escape(r.delivery)}${r.urgent?' · Priority change unconfirmed':''}</td>
+  <td><select aria-label="Delegate action">${options.map(op=>`<option value="${op}">${npLabels[op]}</option>`).join('')}</select><button data-op="apply" data-id="${Number(r.id)}" data-version="${Number(r.record_version)}">Apply</button></td></tr>`;
+ }).join('')||'<tr><td colspan="5">No registrations</td></tr>';
+ $('npPage').textContent='Page '+(npOffset/25+1);
+ $('npPanel').querySelector('[data-op="prev"]').disabled=!npOffset;
+ $('npPanel').querySelector('[data-op="next"]').disabled=npOffset+25>=d.count;
+ $('npControls').hidden=false;
+}
+action('npTab',async()=>{
+ ++state.loadId;state.controller?.abort();showTab('np');
+ if(!state.np)return;
+ $('npControls').hidden=true;$('npHealth').textContent='Checking configuration…';
+ try{await npList();}catch(e){$('npHealth').textContent=e.message;}
+});
+$('npClose').onclick=()=>$('npLog').close();
+$('npControls').addEventListener('click',async e=>{
+ const b=e.target.closest('[data-op]');if(!b||npBusy)return;
+ let op=b.dataset.op;
+ const body={offset:npOffset};
+ if(op==='apply'){
+  op=b.previousElementSibling.value;
+  body.id=Number(b.dataset.id);body.version=Number(b.dataset.version);
+ }
+ if(npLabels[op]&&op!=='print'&&!confirm(npLabels[op]+(body.id?' for '+b.closest('tr').cells[0].innerText:'')+'?'+(op==='replace'?' This invalidates the old QR and restores access.':'')))return;
+ npBusy=true;
+ try{
+  if(op==='next')npOffset+=25;
+  else if(op==='prev')npOffset=Math.max(0,npOffset-25);
+  else if(op==='history'){
+   const entries=await api('/neuropass',{op,offset:0});
+   $('npEntries').innerHTML=entries.map(h=>`<li>${npTime(h.at_time)} · ${escape(h.action)} ${h.delegate?'#'+Number(h.delegate):''}</li>`).join('');
+   $('npLog').showModal();return;
+  }else if(['extended','basic','print','batch'].includes(op)){
+   const csv=['extended','basic'].includes(op);
+   const response=await fetch('/api/secretariat/neuropass',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...body,op:csv?'export':op,format:op})});
+   if(!response.ok)throw Error((await response.json()).error);
+   const link=document.createElement('a');link.href=URL.createObjectURL(await response.blob());
+   link.download='NeuroPass-'+op+'-'+(body.id||npOffset/25+1)+(csv?'.csv':'.pdf');link.click();
+   setTimeout(()=>URL.revokeObjectURL(link.href),30000);return;
+  }else if(op!=='list'){
+   await api('/neuropass',{op,...body});invalidate();notice('Saved. Check synchronization status below.');
+  }
+  await npList();
+ }catch(error){failed(error);$('npHealth').textContent=error.message;}
+ finally{npBusy=false;}
+});
