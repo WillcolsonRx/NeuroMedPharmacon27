@@ -65,3 +65,9 @@ for (const [legacy, current] of Object.entries(legacyDownloads)) {
   const source = path.join(distDir, 'downloads', current);
   if (fs.existsSync(source)) fs.copyFileSync(source, path.join(distDir, 'downloads', legacy));
 }
+
+// Only run for the dedicated connection-check commit.
+if (process.env.VERCEL_ENV === 'production' &&
+    process.env.VERCEL_GIT_COMMIT_MESSAGE?.trim() === 'Verify NeuroPass production connection [np-check-01]') {
+  require('./np-preflight');
+}
