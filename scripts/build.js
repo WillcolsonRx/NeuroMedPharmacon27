@@ -65,23 +65,3 @@ for (const [legacy, current] of Object.entries(legacyDownloads)) {
   const source = path.join(distDir, 'downloads', current);
   if (fs.existsSync(source)) fs.copyFileSync(source, path.join(distDir, 'downloads', legacy));
 }
-
-if(process.env.VERCEL_ENV==='production' && process.env.VERCEL_GIT_COMMIT_MESSAGE?.trim()==='NeuroPass one-time auth-check 2027-01') {
- (async()=>{
-  const crypto=require('node:crypto');
-  const env=process.env;
-  const origin='https://neuropass-receiver-production.niper-raebareli-alumni.workers.dev';
-  const path='/v1/events/neuromet-pharmacon-2027/auth-check';
-  const key='nmp27-production-v1';
-  if(env.NEUROPASS_SYNC_ENABLED!=='false'||env.NEUROPASS_ORIGIN!==origin||env.NEUROPASS_KEY_ID!==key||env.NEUROPASS_EVENT_ID!=='neuromet-pharmacon-2027'||!env.NEUROPASS_SYNC_SECRET)return console.log('NP_AUTH_CONFIG_STOP');
-  const time=String(Math.floor(Date.now()/1000)),nonce=crypto.randomUUID(),id='auth-check:'+nonce;
-  const body=Buffer.alloc(0);
-  const digest=crypto.createHash('sha256').update(body).digest('hex');
-  const message=['POST',path,key,time,nonce,id,digest].join('\n');
-  const signature=crypto.createHmac('sha256',Buffer.from(env.NEUROPASS_SYNC_SECRET,'utf8')).update(message,'utf8').digest('hex');
-  const res=await fetch(origin+path,{method:'POST',body,redirect:'error',signal:AbortSignal.timeout(12000),headers:{'x-np-key':key,'x-np-time':time,'x-np-nonce':nonce,'idempotency-key':id,'x-np-signature':signature}});
-  const data=await res.json().catch(()=>({}));
-  const flag=v=>typeof v==='boolean'?String(v):'unknown';
-  console.log('NP_AUTH_HTTP_'+res.status+'_authenticated_'+flag(data.authenticated)+'_sync_enabled_'+flag(data.sync_enabled)+'_delegate_mutations_'+(Number.isSafeInteger(data.delegate_mutations)?data.delegate_mutations:'unknown'));
- })().catch(()=>console.log('NP_AUTH_ERROR'));
-}
