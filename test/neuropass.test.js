@@ -103,8 +103,34 @@ test('production rejects copied staging settings and unreviewed receivers before
  const staging={...env,NEUROPASS_ORIGIN:'https://neuropass-receiver-staging.niper-raebareli-alumni.workers.dev',NEUROPASS_KEY_ID:'nmp27-staging-v1',NEUROPASS_EVENT_ID:'fictional-demo'};
  for(const target of [{VERCEL_ENV:'production'},{APP_URL:'https://neuro-med-pharmacon-27.vercel.app'},{NEUROPASS_DEPLOYMENT:'production'}]){
   for(const settings of [staging,env]){
-   await assert.rejects(drain(storage,{...settings,...target},transport),/Unapproved production/);
+   await assert.rejects(drain(storage,{...settings,...target,NEUROPASS_SYNC_SECRET:crypto.randomBytes(32).toString("hex")},transport),/Unapproved production/);
   }
  }
  assert.equal(reads,0);assert.equal(requests,0);
+});
+
+test('production requires the reviewed tuple and dedicated literal hex secret',async()=>{
+ const {config}=require('../neuropass');
+ const [r]=require('../neuropass-production.json');
+ const key=crypto.randomBytes(32).toString('hex');
+ const input={...env,VERCEL_ENV:'production',APP_URL:r.issuer,NEUROPASS_ORIGIN:r.origin,NEUROPASS_EVENT_ID:r.event,NEUROPASS_KEY_ID:r.kid,NEUROPASS_SYNC_SECRET:key};
+ assert.equal(config(input).origin,r.origin);
+ for(const bad of [{APP_URL:'https://example.test'},{NEUROPASS_ORIGIN:'https://example.test'},{NEUROPASS_EVENT_ID:'wrong'},{NEUROPASS_KEY_ID:'wrong'},{NEUROPASS_SYNC_SECRET:'A'.repeat(64)},{NEUROPASS_SYNC_SECRET:key+'\n'},{SUPABASE_SERVICE_ROLE_KEY:key},{DELEGATE_QR_SECRET:key}])assert.throws(()=>config({...input,...bad}));
+ const off={...input,NEUROPASS_MANAGED:'false',NEUROPASS_SYNC_ENABLED:'false',NEUROPASS_SYNC_SECRET:undefined};
+ assert.deepEqual(await drain(null,off,null),{disabled:true});
+ const row={id:101,created_at:'2026-12-01T00:00:00+00:00'};
+ assert.equal(url(row,off),url({...row,credential_version:1},input));
+});
+
+test('staging the migration in a rollback transaction preserves the original registration',async t=>{
+ const db=new PGlite();t.after(()=>db.close());
+ await db.exec("create role anon;create role authenticated;create role service_role;create table registrations(id bigint primary key,created_at timestamptz default now(),full_name text,ref_id text,category text,affiliation text,amount int,currency text,workshop int,tier text,payment_ref text,payment_proof text);insert into registrations(id,full_name,ref_id,category,amount,payment_ref) values(1,'Fictional','DEMO-1','Faculty',100,'demo')");
+ const read=async()=> (await db.query('select * from registrations')).rows;
+ const before=await read();
+ const sql=fs.readFileSync('supabase/migrations/20261230_neuropass.sql','utf8');
+ await db.exec(sql.replace(/commit;\s*$/i,''));
+ assert.deepEqual(await read(),before);
+ await db.exec('rollback');
+ assert.deepEqual(await read(),before);
+ assert.equal((await db.query("select to_regnamespace('neuropass') as np")).rows[0].np,null);
 });

@@ -37,6 +37,8 @@ function config(env) {
   const issuer=new URL(env.APP_URL).origin;
   const live=env.VERCEL_ENV==='production'||issuer==='https://neuro-med-pharmacon-27.vercel.app'||env.NEUROPASS_DEPLOYMENT==='production';
   if(live){
+    if(!/^[0-9a-f]{64}$/.test(key)||key===env.SUPABASE_SERVICE_ROLE_KEY||key===env.DELEGATE_QR_SECRET)
+      throw Error('Invalid production sync secret');
     const event=eventId(env);
     const reviewed=require('./neuropass-production.json');
     if(event==='fictional-demo'||kid==='nmp27-staging-v1'||new URL(origin).hostname.includes('staging')||
@@ -169,4 +171,4 @@ function mount(router,storage,env) {
     }
   });
 }
-module.exports={mount,allowed,drain,payload,csv,card,command};
+module.exports={config,mount,allowed,drain,payload,csv,card,command};

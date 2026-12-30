@@ -1,1 +1,8 @@
-[]
+[
+  {
+    "issuer": "https://neuro-med-pharmacon-27.vercel.app",
+    "origin": "https://neuropass-receiver-production.niper-raebareli-alumni.workers.dev",
+    "event": "neuromet-pharmacon-2027",
+    "kid": "nmp27-production-v1"
+  }
+]
