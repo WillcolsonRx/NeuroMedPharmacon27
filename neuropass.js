@@ -32,6 +32,18 @@ function config(env) {
   const {NEUROPASS_ORIGIN:origin,NEUROPASS_SYNC_SECRET:key,NEUROPASS_KEY_ID:kid} = env;
   if (!/^https:\/\/[a-z0-9.-]+$/.test(origin||'') || new URL(origin).origin!==origin ||
       !key || key.length<32 || !/^[\w-]{1,64}$/.test(kid||'')) throw Error('Invalid sync configuration');
+  // A copied preview configuration must never redirect the live roster.
+  // The external scheduler runs outside Vercel, so check the issuer too.
+  const issuer=new URL(env.APP_URL).origin;
+  const live=env.VERCEL_ENV==='production'||issuer==='https://neuro-med-pharmacon-27.vercel.app'||env.NEUROPASS_DEPLOYMENT==='production';
+  if(live){
+    const event=eventId(env);
+    const reviewed=require('./neuropass-production.json');
+    if(event==='fictional-demo'||kid==='nmp27-staging-v1'||new URL(origin).hostname.includes('staging')||
+       !reviewed.some(r=>r.issuer===issuer && r.origin===origin && r.event===event && r.kid===kid)){
+      throw Error('Unapproved production NeuroPass receiver');
+    }
+  }
   return {origin,key,kid};
 }
 

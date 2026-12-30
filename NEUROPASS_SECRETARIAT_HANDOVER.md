@@ -56,3 +56,7 @@ Basic uses approved or inactive, with no hash or version. It is for roster refer
 5. Pass signed fictional staging tests including replay, stale conflict, replacement, two simultaneous scans and physical print. Only then authorize production and set NEUROPASS_SYNC_ENABLED=true on sender and worker. Schedule node scripts/neuropass-worker.js each minute using an existing trusted scheduler with protected environment variables. Each run processes up to 100 rows. No scheduler was provisioned. Reconcile, verify both counts and revocation acknowledgements before admitting delegates. Monitor failures and denied scans. Never enable by probing with real delegates.
 
 See TEST_REPORT.md and MASTER_PROMPT.md inside the package. The site does not configure Cloudflare, assign volunteers, send QR mail or expose a delegate login.
+
+## Production receiver approval
+
+For this site, keep neuropass-production.json empty until the separate production receiver, issuer, event and key ID have been confirmed. Add an object with issuer (canonical website HTTPS origin), origin (receiver HTTPS origin), event (production slug) and kid (production key ID) for each reviewed production combination. Never add a secret. External production workers must set NEUROPASS_DEPLOYMENT=production. The sender rejects staging settings and unreviewed combinations before claiming deliveries. Keep NEUROPASS_SYNC_ENABLED=false until the live database architecture, staff permissions, admission checks and destination have been verified.

@@ -95,3 +95,16 @@ test('management endpoint rejects ordinary staff, missing MFA, bad origins and i
  assert.equal((await (await post('list')).json()).enabled,false);
  assert.equal(calls,1);
 });
+
+test('production rejects copied staging settings and unreviewed receivers before reading the queue',async()=>{
+ let reads=0,requests=0;
+ const storage={rpc:async()=>{reads++;return []}};
+ const transport=async()=>{requests++};
+ const staging={...env,NEUROPASS_ORIGIN:'https://neuropass-receiver-staging.niper-raebareli-alumni.workers.dev',NEUROPASS_KEY_ID:'nmp27-staging-v1',NEUROPASS_EVENT_ID:'fictional-demo'};
+ for(const target of [{VERCEL_ENV:'production'},{APP_URL:'https://neuro-med-pharmacon-27.vercel.app'},{NEUROPASS_DEPLOYMENT:'production'}]){
+  for(const settings of [staging,env]){
+   await assert.rejects(drain(storage,{...settings,...target},transport),/Unapproved production/);
+  }
+ }
+ assert.equal(reads,0);assert.equal(requests,0);
+});
