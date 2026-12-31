@@ -19,7 +19,7 @@ function payload(row,env) {
   if(!Number.isSafeInteger(row.id)||row.id<1||!Number.isSafeInteger(record_version)||record_version<1||
     !Number.isSafeInteger(credential_version)||credential_version<1||!Number.isFinite(Date.parse(updated_at))||
     !['pending','approved','cancelled','revoked','blocked','deleted'].includes(registration_status)||
-    typeof row.paid!=='boolean'||access_eligibility!==(registration_status==='approved'&&row.paid)||
+    typeof row.paid!=='boolean'||typeof access_eligibility!=='boolean'||(access_eligibility&&(!['pending','approved'].includes(registration_status)||revoked_at!=null))||
     (registration_status!=='deleted'&&(!full_name||!delegate_category||!row.created_at)))throw Error('Invalid registration');
   return {event_id:eventId(env),delegate_id:String(row.id),registration_number:display(row.registration_number),
     full_name,institution,delegate_category,registration_status,verification_status:row.paid?'verified':'unverified',
