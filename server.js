@@ -148,6 +148,7 @@ function currentTier(customDate) {
   return 'spot';
 }
 
+app.post('/api/internal/neuropass-dispatch',require('./neuropassDispatch')(permanentStorage));
 app.post('/api/internal/mail-events',express.raw({type:'application/json',limit:'256kb'}),(req,res)=>{
   if(!permanentStorage)return res.status(503).end();
   return require('./secretariat').handleMailEvent({req,res,storage:permanentStorage});
