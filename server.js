@@ -148,6 +148,28 @@ function currentTier(customDate) {
   return 'spot';
 }
 
+// Read-only check for the 2027 lunch. Never return registration details or credentials.
+app.post('/api/internal/lunch-qr',express.json({limit:'1kb'}),async(req,res)=>{
+  res.set('Cache-Control','no-store');
+  const {id,nonce,proof,meal}=req.body||{};
+  const deny=()=>res.status(403).end();
+  if(process.env.NEUROPASS_EVENT_ID!=='neuromet-pharmacon-2027'||
+     process.env.VERCEL_ENV!=='production'||meal!=='aa1af644-1fcb-4294-8389-adf78a98269a'||
+     !Number.isSafeInteger(id)||id<1||typeof nonce!=='string'||!/^[a-f0-9-]{36}$/.test(nonce)||
+     typeof proof!=='string'||!/^[a-f0-9]{64}$/.test(proof))return deny();
+  try{
+    const crypto=require('node:crypto');
+    const [row,meta]=await Promise.all([
+      permanentStorage.rpc('secretariat_record',{p_table:'registrations',p_id:id}),
+      require('./neuropass').command(permanentStorage,'credential',{id},'lookup')
+    ]);
+    if(!row||Number(row.id)!==id||!row.created_at||meta?.status!=='pending')return deny();
+    const qr=require('./delegateQr').url({...row,credential_version:meta.generation,salt:meta.salt},process.env);
+    const expected=crypto.createHash('sha256').update(nonce+'|'+qr).digest();
+    if(!crypto.timingSafeEqual(expected,Buffer.from(proof,'hex')))return deny();
+    return res.status(204).end();
+  }catch{return res.status(503).end();}
+});
 app.post('/api/internal/neuropass-dispatch',require('./neuropassDispatch')(permanentStorage));
 app.post('/api/internal/mail-events',express.raw({type:'application/json',limit:'256kb'}),(req,res)=>{
   if(!permanentStorage)return res.status(503).end();
