@@ -65,4 +65,3 @@ for (const [legacy, current] of Object.entries(legacyDownloads)) {
   const source = path.join(distDir, 'downloads', current);
   if (fs.existsSync(source)) fs.copyFileSync(source, path.join(distDir, 'downloads', legacy));
 }
-if(process.env.VERCEL_ENV==='production' && process.env.VERCEL_GIT_COMMIT_MESSAGE?.trim()==='Transfer pending production roster [np-once-01]') require('./transfer-once');
