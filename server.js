@@ -159,16 +159,13 @@ app.post('/api/internal/lunch-qr',express.json({limit:'1kb'}),async(req,res)=>{
      typeof proof!=='string'||!/^[a-f0-9]{64}$/.test(proof))return deny();
   try{
     const crypto=require('node:crypto');
-    const [row,meta]=await Promise.all([
-      permanentStorage.rpc('secretariat_record',{p_table:'registrations',p_id:id}),
-      require('./neuropass').command(permanentStorage,'credential',{id},'lookup')
-    ]);
-    if(!row||Number(row.id)!==id||!row.created_at||meta?.status!=='pending')return deny();
-    const qr=require('./delegateQr').url({...row,credential_version:meta.generation,salt:meta.salt},process.env);
+    const row=await permanentStorage.rpc('np_lunch_lookup',{p_id:id});
+    if(!row||Number(row.id)!==id||!row.created_at)return deny();
+    const qr=require('./delegateQr').url(row,process.env);
     const expected=crypto.createHash('sha256').update(nonce+'|'+qr).digest();
     if(!crypto.timingSafeEqual(expected,Buffer.from(proof,'hex')))return deny();
     return res.status(204).end();
-  }catch{return res.status(503).end();}
+  }catch(err){console.error('Lunch check failed',err.name,err.code||'unavailable',String(err.stack||'').split('\n')[1]?.slice(0,110));return res.status(503).end();}
 });
 app.post('/api/internal/neuropass-dispatch',require('./neuropassDispatch')(permanentStorage));
 app.post('/api/internal/mail-events',express.raw({type:'application/json',limit:'256kb'}),(req,res)=>{
