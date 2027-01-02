@@ -1076,31 +1076,43 @@ button, input, select, textarea {
   .hero-logistics-bar .meta-sep { display: none; }
 }
 
-.travel-note-wrap {position:relative;max-width:760px;margin:0 auto}
-.travel-note {
+.hero-note-wrap {position:relative;max-width:760px;margin:0 auto}
+.hero-note {
   margin:1.6rem auto 2rem;
   color:#cbd5e1;
   font:400 .96rem/1.65 var(--font-body);
 }
-.travel-note h2 {font:600 1rem/1.45 var(--font-body);color:#fff;margin:0}
-.travel-note time {display:block;color:#ffda78;font-weight:600;margin:.35rem 0 1rem}
-.travel-note p {font:inherit;color:inherit;margin:0;text-align:inherit;text-wrap:pretty}
-.travel-note p + p {margin-top:.8rem}
+.hero-note h2 {font:600 1rem/1.45 var(--font-body);color:#fff;margin:0}
+.hero-note time {display:block;color:#ffda78;font-weight:600;margin:.35rem 0 1rem}
+.hero-note p {font:inherit;color:inherit;margin:0;text-align:inherit;text-wrap:pretty}
+.hero-note p + p {margin-top:.8rem}
 @media (min-width:1500px) {
-  .travel-note {
-    position:absolute;right:calc(50% + 490px);bottom:3rem;
-    width:clamp(224px,calc(50vw - 532px),276px);margin:0;text-align:left;
+  .hero-note-wrap {
+    position:absolute;left:50%;transform:translate(-50%,calc(-100% - 3rem));
+     pointer-events:none;width:calc(100vw - 84px);max-width:1532px;display:flex;
+    justify-content:space-between;align-items:flex-start;
   }
-  .travel-note::before {
+  .hero-note {
+
+    pointer-events:auto;width:clamp(224px,calc(50vw - 532px),276px);margin:0;text-align:left;
+  }
+  .hero-note::before {
     content:"";display:block;width:2.5rem;height:2px;
     background:var(--accent-gold);margin-bottom:1rem;
   }
-  .travel-note h2 {font-size:1.15rem}
+  .hero-note h2 {font-size:1.15rem}
 }
 @media (max-width:1499px) {
-  .travel-note {max-width:36rem;text-align:center}
-  .travel-note h2,.travel-note time {display:inline-block;margin:0 .35rem .65rem}
-  .travel-note p {display:inline}
+  .hero-note {max-width:36rem;text-align:center}
+  .hero-note h2,.hero-note time {display:inline-block;margin:0 .35rem .65rem}
+  .hero-note p {display:inline}
+}
+.award-note dl {margin:.7rem 0 0;display:grid;gap:.65rem}
+.award-note dl div {display:flex;justify-content:space-between;align-items:baseline}
+.award-note dd {margin:0;color:#ffda78;font-size:1.12rem;font-weight:700;font-variant-numeric:tabular-nums}
+@media (max-width:1499px) {
+  .award-note dl {grid-template-columns:repeat(3,1fr);max-width:25rem;margin:.5rem auto 0;gap:.25rem}
+  .award-note dl div {display:block;font-size:.85rem}
 }
 .delegate-opportunities {
   max-width: 760px;
@@ -3279,8 +3291,8 @@ p:not(:where(.hero-content *, .section-header-centered *, .ips-emblem-box *,
       </ul>
     </aside>
 
-    <div class="travel-note-wrap">
-      <aside class="travel-note" aria-labelledby="travelNoteTitle">
+    <div class="hero-note-wrap">
+      <aside class="hero-note" aria-labelledby="travelNoteTitle">
         <h2 id="travelNoteTitle">Travel reimbursement</h2>
         <time datetime="2027-01-15">Apply by 15 January 2027</time>
         <div>
@@ -3288,6 +3300,14 @@ p:not(:where(.hero-content *, .section-header-centered *, .ips-emblem-box *,
           <p>Limited slots. First come, first served.</p>
           <p>No late applications.</p>
         </div>
+      </aside>
+      <aside class="hero-note award-note" aria-labelledby="awardNoteTitle">
+        <h2 id="awardNoteTitle">Best Oral &amp; Poster Presentation Awards</h2>
+        <dl>
+          <div><dt>First place</dt><dd>₹5,000</dd></div>
+          <div><dt>Second place</dt><dd>₹3,000</dd></div>
+          <div><dt>Third place</dt><dd>₹2,000</dd></div>
+        </dl>
       </aside>
     </div>
 
