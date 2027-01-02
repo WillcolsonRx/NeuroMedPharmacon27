@@ -92,10 +92,17 @@ function example(out){
  out.paragraph('Keywords: Ischemic stroke; NLRP3 inflammasome; Microglia; Neuroprotection; NIPER-Raebareli',{size:9,gap:4.4,after:3,justify:false});
  out.paragraph('Presentation preference:  [ ] Oral presentation    [ ] Poster presentation',{size:9,gap:4.4,after:0,justify:false});
 }
+function presentationAwards(out) {
+ out.y+=3;
+ out.text('Best Oral & Poster Presentation Awards',18,out.y,11.3,true,NAVY);out.y+=7;
+ out.text('First place   INR 5,000      |      Second place   INR 3,000      |      Third place   INR 2,000',18,out.y,10,true,NAVY);
+ out.y+=6;
+}
 function createGuidelinesPDF(options={}){
  const out=layout(options);out.newPage('Abstract submission guidelines');
  out.heading('1. Eligibility and submission');out.paragraph(CONTENT.mandateText+' The abstract body must not exceed 300 words, excluding the title, authors and affiliations.',{after:5});
  out.heading('2. Structured format — maximum 300 words');SPECIFICATIONS.forEach(([label,body],index)=>out.specification(label,body,index));
+ presentationAwards(out);
  out.newPage('Scientific tracks and key dates');out.heading('3. Choose one thematic track');
  out.paragraph('Select the most appropriate track in the online abstract-submission form.',{after:6});
  const rows=Math.ceil(tracks.length/2);
@@ -122,5 +129,5 @@ function generateAbstractGuidelinesPDF({targetDir=path.join(ROOT,'public/downloa
  for(const [filename,doc] of files){const bytes=Buffer.from(doc.output('arraybuffer'));fs.writeFileSync(path.join(targetDir,filename),bytes);const legacy=filename.includes('Guidelines')?'IPS_NorthZone_Abstract_Guidelines_2027.pdf':'IPS_NorthZone_Abstract_Template_2027.pdf';fs.writeFileSync(path.join(targetDir,legacy),bytes);console.log(`Generated ${filename}: ${doc.getNumberOfPages()} page(s), ${bytes.length} bytes`);}
  return files.map(([filename])=>path.join(targetDir,filename));
 }
-module.exports={createGuidelinesPDF,createTemplatePDF,generateAbstractGuidelinesPDF,createDocumentLayout:layout};
+module.exports={presentationAwards,createGuidelinesPDF,createTemplatePDF,generateAbstractGuidelinesPDF,createDocumentLayout:layout};
 if(require.main===module)generateAbstractGuidelinesPDF();

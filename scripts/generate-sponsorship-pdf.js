@@ -1,6 +1,6 @@
 const fs=require('fs');
 const path=require('path');
-const {createDocumentLayout}=require('./generate-guidelines-pdf');
+const {createDocumentLayout,presentationAwards}=require('./generate-guidelines-pdf');
 const CONTACT='neurometpharmacon27@gmail.com';
 const PHONE='(+91) 9250446799';
 const NAVY=[7,23,41],MUTED=[91,110,130],GOLD=[153,111,20];
@@ -45,6 +45,7 @@ function createSponsorshipProspectusPDF(options={}){
  out.paragraph('For sponsorship bookings, custom commercial exhibition packages or symposium sponsorship, contact the Secretariat.',{after:3});
  out.font(10.5,true);doc.setTextColor(18,92,162);doc.textWithLink(CONTACT,18,out.y,{url:'mailto:'+CONTACT});out.y+=7;
  out.text(PHONE,18,out.y,10.5,true,NAVY);
+ out.y+=8;presentationAwards(out);
  return out.finish();
 }
 function generateSponsorshipProspectusPDF({targetDir=path.join(__dirname,'../public/downloads')}={}){
