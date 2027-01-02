@@ -1101,6 +1101,19 @@ button, input, select, textarea {
 .delegate-opportunities li { font-size: .9rem; color: #d9e6f3; }
 .delegate-opportunities strong { display: block; color: #ffda78; font-size: 1.15rem; }
 
+
+#travelApply {line-height:inherit;justify-content:center;cursor:pointer;border-color:var(--accent-gold);color:#ffdc78}
+#travelDocs {margin:auto;width:min(92vw,460px);padding:1.5rem;border:1px solid #38506b;border-radius:14px;background:#0b1a2b;color:white;text-align:left}
+#travelDocs::backdrop {background:rgba(2,9,17,.8)}
+#travelDocs h2 {color:white;font-size:1.32rem;line-height:1.3;margin:0 2rem 1rem 0}
+#travelDocs p {text-align:left;color:#d4e1f2;line-height:1.55;margin-bottom:1rem}
+#travelDocs a {display:flex;justify-content:space-between;gap:1rem;padding:.85rem;border:1px solid #475d75;border-radius:6px;color:white;margin-top:.65rem;font-weight:600}
+#travelDocs a:hover {border-color:var(--accent-gold)}
+#travelDocs a span {color:#ffdc78;white-space:nowrap}
+#travelDocs button {position:absolute;right:10px;top:10px;background:none;color:white;font-size:1.6rem;border:0;cursor:pointer;width:44px;height:44px}
+@media(max-width:1050px){
+ .hero-cta-cluster :is(.btn-hero-primary,.btn-hero-secondary){width: min(100%,330px);justify-content:center;padding-inline:.65rem}
+}
 .hero-cta-cluster {
   display: flex;
   align-items: center;
@@ -3235,7 +3248,7 @@ p:not(:where(.hero-content *, .section-header-centered *, .ips-emblem-box *,
     <aside class="delegate-opportunities" id="opportunities" aria-labelledby="opportunitiesTitle">
       <h2 id="opportunitiesTitle">For registered early-career faculty and postdoctoral researchers</h2>
       <ul>
-        <li><strong>10 travel reimbursement slots</strong>Up to ₹5,000 per person</li>
+        <li><strong>12 travel reimbursement slots</strong>Up to ₹5,000 per person</li>
         <li><strong>15 short talk slots</strong>Present your research at the conference</li>
       </ul>
     </aside>
@@ -3249,6 +3262,10 @@ p:not(:where(.hero-content *, .section-header-centered *, .ips-emblem-box *,
           <polyline points="12 5 19 12 12 19"></polyline>
         </svg>
       </a>
+      <button type="button" id="travelApply" class="btn-hero-secondary" aria-haspopup="dialog" aria-controls="travelDocs">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="3"/><path d="M8 7V3h8v4M7 7v14M17 7v14"/></svg>
+        Apply for Travel Reimbursement
+      </button>
       <a href="#abstracts" class="btn-hero-secondary">
         <span>Submit Abstract</span>
       </a>
@@ -3271,7 +3288,7 @@ p:not(:where(.hero-content *, .section-header-centered *, .ips-emblem-box *,
 
     <!-- Quick Unboxed Document Links with Awesome PDF downloads -->
     <div class="hero-quick-downloads">
-      <a href="/downloads/Brochure_NeuroMet_Pharmacon_2027.pdf?v=51cca149" download="Brochure_NeuroMet_Pharmacon_2027.pdf" class="quick-link" title="Download the conference brochure">
+      <a href="/downloads/Brochure_NeuroMet_Pharmacon_2027.pdf?v=1f61cfee" download="Brochure_NeuroMet_Pharmacon_2027.pdf" class="quick-link" title="Download the conference brochure">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
           <polyline points="14 2 14 8 20 8"></polyline>
@@ -4481,7 +4498,7 @@ p:not(:where(.hero-content *, .section-header-centered *, .ips-emblem-box *,
       <div>
         <div class="footer-heading">Official Documents (PDF)</div>
         <ul class="footer-nav-list">
-          <li><a href="/downloads/Brochure_NeuroMet_Pharmacon_2027.pdf?v=51cca149" download="Brochure_NeuroMet_Pharmacon_2027.pdf" class="footer-link">Conference Brochure (PDF)</a></li>
+          <li><a href="/downloads/Brochure_NeuroMet_Pharmacon_2027.pdf?v=1f61cfee" download="Brochure_NeuroMet_Pharmacon_2027.pdf" class="footer-link">Conference Brochure (PDF)</a></li>
           <li><a href="/downloads/NeuroMet_Pharmacon_2027_Abstract_Guidelines.pdf?v=20261216-tracks" download="NeuroMet_Pharmacon_2027_Abstract_Guidelines.pdf" class="footer-link">Abstract Guidelines (PDF)</a></li>
           <li><a href="/downloads/NeuroMet_Pharmacon_2027_Abstract_Template.pdf?v=20261112-guidelines" download="NeuroMet_Pharmacon_2027_Abstract_Template.pdf" class="footer-link">Abstract Template (PDF)</a></li>
           <li><a href="/downloads/NeuroMet_Pharmacon_2027_Sponsorship_Prospectus.pdf?v=stall-sizes" download="NeuroMet_Pharmacon_2027_Sponsorship_Prospectus.pdf" class="footer-link">Sponsorship Prospectus (PDF)</a></li>
@@ -5596,5 +5613,15 @@ window.addEventListener('DOMContentLoaded', () => {
 </script>
 <script src="/abstract-registration.js" defer></script>
 <script src="/conference-countdown.js" defer></script>
+<dialog id="travelDocs" aria-labelledby="travelTitle">
+  <form method="dialog"><button aria-label="Close" type="submit">×</button></form>
+  <h2 id="travelTitle">Apply for travel reimbursement</h2>
+  <p>Register for both the conference and workshop before applying. Submit your completed, signed and attested form with the required documents by <strong>15 January 2027</strong>.</p>
+  <a href="/downloads/travel-notice.pdf" target="_blank" rel="noopener">Application notice <span>PDF ↗</span></a>
+  <a href="/downloads/travel-application.pdf" target="_blank" rel="noopener">Application form <span>PDF ↗</span></a>
+</dialog>
+<script>
+  document.getElementById('travelApply').addEventListener('click', () => document.getElementById('travelDocs').showModal());
+</script>
 </body>
 </html>
