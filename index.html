@@ -1076,6 +1076,22 @@ button, input, select, textarea {
   .hero-logistics-bar .meta-sep { display: none; }
 }
 
+.travel-note-wrap {position:relative;max-width:760px;margin:0 auto}
+.travel-note {
+  text-align:left;color:#dce8f6;background:linear-gradient(145deg,#112b46,#081929);
+  border:1px solid #37506a;border-top:3px solid #dbb449;border-radius:12px;
+  padding:1.1rem;margin-bottom:1.2rem;font:400 .94rem/1.5 var(--font-body);
+}
+.travel-note h2 {font:700 1.12rem/1.25 var(--font-body);color:white;margin:0 0 .7rem}
+.travel-note time {display:flex;align-items:center;gap:.5rem;color:#ffda78;font-weight:700}
+.travel-note p {text-align:left;color:inherit;font:inherit;margin:.65rem 0 0}
+.travel-note strong {color:#fff}
+@media (min-width:1560px){
+  .travel-note {position:absolute;right:calc(50% + 535px);width:min(292px,calc(50vw - 564px));bottom:1rem;margin:0}
+}
+@media (min-width:1360px) and (max-width:1559px){
+  .travel-note {position:absolute;right:calc(50% + 467px);width:calc(50vw - 491px);bottom:1rem;margin:0;padding:.85rem;font-size:.88rem}
+}
 .delegate-opportunities {
   max-width: 760px;
   margin: 1.5rem auto 1.15rem;
@@ -3252,6 +3268,16 @@ p:not(:where(.hero-content *, .section-header-centered *, .ips-emblem-box *,
         <li><strong>15 short talk slots</strong>Present your research at the conference</li>
       </ul>
     </aside>
+
+    <div class="travel-note-wrap">
+      <aside class="travel-note" aria-labelledby="travelNoteTitle">
+        <h2 id="travelNoteTitle">Travel reimbursement</h2>
+        <time datetime="2027-01-15"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 2v6M17 2v6M3 11h18"/></svg>Apply by 15 Jan 2027</time>
+        <p>Register for <strong>both the conference and the workshop</strong> before applying.</p>
+        <p>Slots for each event are limited and awarded on a <strong>first-come, first-served basis</strong>.</p>
+        <p>Late applications will not be considered.</p>
+      </aside>
+    </div>
 
     <!-- Focal CTA Cluster -->
     <div class="hero-cta-cluster">
