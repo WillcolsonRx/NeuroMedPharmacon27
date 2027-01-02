@@ -1096,10 +1096,6 @@ button, input, select, textarea {
 
     pointer-events:auto;width:clamp(224px,calc(50vw - 532px),276px);margin:0;text-align:left;
   }
-  .hero-note::before {
-    content:"";display:block;width:2.5rem;height:2px;
-    background:var(--accent-gold);margin-bottom:1rem;
-  }
   .hero-note h2 {font-size:1.15rem}
 }
 @media (max-width:1499px) {
@@ -1107,12 +1103,45 @@ button, input, select, textarea {
   .hero-note h2,.hero-note time {display:inline-block;margin:0 .35rem .65rem}
   .hero-note p {display:inline}
 }
+.note-emblem {display:flex;align-items:center;gap:14px;margin-bottom:14px;color:#ffda78}
+.note-emblem::after,.note-emblem::before {
+  content:"";height:1px;flex:1;background:linear-gradient(90deg,#eab74399,transparent);
+}
+.note-emblem::before {transform:rotate(180deg)}
+.note-emblem svg {
+  width:52px;height:52px;padding:10px;border-radius:50%;
+  background:linear-gradient(145deg,#443622,#151f2d 80%);
+  border:1px solid #f7ca6570;box-shadow:0 0 24px #ffc45316,inset 0 0 12px #ffd3740d;
+}
+.hero-note time svg {vertical-align:-.15em;margin-right:.4em}
+.award-note dt svg {vertical-align:-.3em;margin-right:.55em;color:#ffcf5d}
+.award-note dl div:nth-child(2) svg {color:#c9d9ed}
+.award-note dl div:nth-child(3) svg {color:#e99f70}
+@media (min-width:1500px) {
+  .note-emblem::before {display:none}
+}
+@media (max-width:1499px) {
+  .note-emblem {max-width:16rem;margin:0 auto .75rem}
+  .award-note dt svg {display:block;margin:0 auto .3rem}
+}
+@media (prefers-reduced-motion:no-preference) and (hover:hover) {
+  .note-emblem svg,.award-note dt svg {transition:transform .3s ease,box-shadow .3s ease}
+  .hero-note:hover .note-emblem svg {transform:translateY(-3px);box-shadow:0 0 26px #ffca4840}
+  .hero-note:hover .flight {transform:translate(2px,-2px) scale(.93)}
+  .flight {transition:transform .35s ease}
+  .award-note dl div:hover svg {transform:scale(1.15) rotate(-8deg)}
+}
 .award-note dl {margin:.7rem 0 0;display:grid;gap:.65rem}
 .award-note dl div {display:flex;justify-content:space-between;align-items:baseline}
 .award-note dd {margin:0;color:#ffda78;font-size:1.12rem;font-weight:700;font-variant-numeric:tabular-nums}
 @media (max-width:1499px) {
   .award-note dl {grid-template-columns:repeat(3,1fr);max-width:25rem;margin:.5rem auto 0;gap:.25rem}
   .award-note dl div {display:block;font-size:.85rem}
+}
+@media (min-width:800px) and (max-width:1499px) {
+  .hero-note-wrap {display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+  .hero-note {margin:1rem 0 2rem}
+  .hero-note h2 {display:block}
 }
 .delegate-opportunities {
   max-width: 760px;
@@ -3293,8 +3322,9 @@ p:not(:where(.hero-content *, .section-header-centered *, .ips-emblem-box *,
 
     <div class="hero-note-wrap">
       <aside class="hero-note" aria-labelledby="travelNoteTitle">
+        <div class="note-emblem" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 24q6 0 7-6" stroke-dasharray="2 3"/><path class="flight" fill="currentColor" stroke="none" d="M27 3c-1-1-3-1-5 1l-6 6L4 8l-2 2 10 5-5 6-5-1-1 2 6 3 3 6 2-1-1-5 6-5 5 10 2-2-2-12 6-6q4-5 1-7Z" transform="scale(.93)"/></svg></div>
         <h2 id="travelNoteTitle">Travel reimbursement</h2>
-        <time datetime="2027-01-15">Apply by 15 January 2027</time>
+        <time datetime="2027-01-15"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 2v6M17 2v6M3 11h18"/></svg>Apply by 15 January 2027</time>
         <div>
           <p>Register for both the conference and workshop before applying.</p>
           <p>Limited slots. First come, first served.</p>
@@ -3302,11 +3332,12 @@ p:not(:where(.hero-content *, .section-header-centered *, .ips-emblem-box *,
         </div>
       </aside>
       <aside class="hero-note award-note" aria-labelledby="awardNoteTitle">
+        <div class="note-emblem" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h16v6q0 10-8 11-8-1-8-11Z M8 7H3q0 10 7 10M24 7h5q0 10-7 10M16 21v5m-6 2h12"/><path fill="currentColor" stroke="none" d="m16 7 1.4 3 3.3.4-2.4 2.3.6 3.3-2.9-1.6-2.9 1.6.6-3.3-2.4-2.3 3.3-.4Z"/></svg></div>
         <h2 id="awardNoteTitle">Best Oral &amp; Poster Presentation Awards</h2>
         <dl>
-          <div><dt>First place</dt><dd>₹5,000</dd></div>
-          <div><dt>Second place</dt><dd>₹3,000</dd></div>
-          <div><dt>Third place</dt><dd>₹2,000</dd></div>
+          <div><dt><svg aria-hidden="true" width="19" height="22" viewBox="0 0 20 24" fill="currentColor"><path d="M1 1h6l5 8H6ZM13 1h6l-5 8h-2l-2-3Z"/><circle cx="10" cy="15" r="8"/><path fill="#101b2a" d="m10 10 1.4 3 3.4.5-2.5 2.4.6 3.4-2.9-1.6-3 1.6.6-3.4-2.4-2.4 3.4-.5Z"/></svg>First place</dt><dd>₹5,000</dd></div>
+          <div><dt><svg aria-hidden="true" width="19" height="22" viewBox="0 0 20 24" fill="currentColor"><path d="M1 1h6l5 8H6ZM13 1h6l-5 8h-2l-2-3Z"/><circle cx="10" cy="15" r="8"/><path fill="#101b2a" d="m10 10 1.4 3 3.4.5-2.5 2.4.6 3.4-2.9-1.6-3 1.6.6-3.4-2.4-2.4 3.4-.5Z"/></svg>Second place</dt><dd>₹3,000</dd></div>
+          <div><dt><svg aria-hidden="true" width="19" height="22" viewBox="0 0 20 24" fill="currentColor"><path d="M1 1h6l5 8H6ZM13 1h6l-5 8h-2l-2-3Z"/><circle cx="10" cy="15" r="8"/><path fill="#101b2a" d="m10 10 1.4 3 3.4.5-2.5 2.4.6 3.4-2.9-1.6-3 1.6.6-3.4-2.4-2.4 3.4-.5Z"/></svg>Third place</dt><dd>₹2,000</dd></div>
         </dl>
       </aside>
     </div>
