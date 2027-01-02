@@ -1,11 +1,11 @@
 const fs=require('fs');
 const path=require('path');
-const {createDocumentLayout,presentationAwards}=require('./generate-guidelines-pdf');
+const {createDocumentLayout}=require('./generate-guidelines-pdf');
 const CONTACT='neurometpharmacon27@gmail.com';
 const PHONE='(+91) 9250446799';
 const NAVY=[7,23,41],MUTED=[91,110,130],GOLD=[153,111,20];
 const PACKAGES=[
- {name:'Platinum sponsor',amount:'INR 1,00,000 + 18% GST',benefits:'One 6 m × 3 m exhibition stall; two complimentary registrations; displayed as a sponsor of the conference.'},
+ {name:'Platinum sponsor',amount:'INR 1,00,000 + 18% GST',benefits:'One 5 m × 3 m exhibition stall; two complimentary registrations; displayed as a sponsor of the conference.'},
  {name:'Gold sponsor',amount:'INR 50,000 + 18% GST',benefits:'One 3 m × 3 m exhibition stall; one complimentary registration; displayed as a sponsor of the conference.'},
  {name:'Silver sponsor',amount:'INR 25,000 + 18% GST',benefits:'One complimentary registration; no display booth; displayed as a sponsor of the conference.'}
 ];
@@ -45,7 +45,6 @@ function createSponsorshipProspectusPDF(options={}){
  out.paragraph('For sponsorship bookings, custom commercial exhibition packages or symposium sponsorship, contact the Secretariat.',{after:3});
  out.font(10.5,true);doc.setTextColor(18,92,162);doc.textWithLink(CONTACT,18,out.y,{url:'mailto:'+CONTACT});out.y+=7;
  out.text(PHONE,18,out.y,10.5,true,NAVY);
- out.y+=8;presentationAwards(out);
  return out.finish();
 }
 function generateSponsorshipProspectusPDF({targetDir=path.join(__dirname,'../public/downloads')}={}){
